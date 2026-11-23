@@ -1,0 +1,111 @@
+{
+  "_how_to_use": "One source of truth for the entity and the facts every page repeats. Templates render the footer, bylines, author, about, contact and offering pages, and each page's JSON-LD from this file, so the wording is identical everywhere; check_page.py --facts compares built pages with it. Fill every value from records or from the owner, have the owner approve the definitions, delete keys that don't apply, and never invent a value. Values in [brackets] are placeholders the checker skips. Keep the file in the project's data folder, for example src/data/brand-facts.json.",
+  "organization": {
+    "name": "",
+    "namesNeverToUse": ["abbreviations, old names and misspellings that must not appear"],
+    "legalName": "",
+    "alternateNames": [],
+    "category": "[the category people search for, such as bookkeeping service]",
+    "oneSentenceDescription": "[Name] is a [category] that [does what] for [whom].",
+    "definitionApproved": {"by": "", "date": "YYYY-MM-DD"},
+    "boilerplate": "Two or three sentences, used word for word on the about page, in bios and in press material.",
+    "url": "https://example.com/",
+    "logo": "https://example.com/images/logo-512.png",
+    "foundingDate": "YYYY-MM-DD",
+    "identifiers": {
+      "taxID": "",
+      "vatID": "",
+      "duns": "",
+      "leiCode": "",
+      "businessRegistrations": [{"scheme": "[the official register, such as a national company or business number]", "number": "", "verificationUrl": ""}]
+    },
+    "licences": [{"name": "", "issuedBy": "", "number": "", "verificationUrl": "", "expires": ""}],
+    "address": {"streetAddress": "", "addressLocality": "", "addressRegion": "", "postalCode": "", "addressCountry": ""},
+    "serviceArea": [],
+    "telephone": "",
+    "email": "",
+    "openingHours": [{"days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:00"}],
+    "certifications": [{"name": "", "issuedBy": "", "identifier": "", "url": "", "validFrom": "", "expires": ""}],
+    "memberships": [{"name": "", "url": ""}],
+    "awards": [{"name": "", "year": "", "url": ""}],
+    "knowsAbout": [],
+    "sameAs": ["exact profile URLs only: the Google Business Profile, LinkedIn company page, Wikidata item, industry directories"],
+    "policies": {
+      "about": "/about/",
+      "contact": "/contact/",
+      "privacy": "/privacy/",
+      "terms": "/terms/",
+      "editorial": "/editorial-policy/",
+      "corrections": "/editorial-policy/#corrections",
+      "disclosures": "/disclosures/"
+    }
+  },
+  "audiences": {
+    "served": [{"name": "", "criteria": "[who exactly: role, size, situation, location]"}],
+    "notServed": ["[who the brand doesn't serve, and why]"]
+  },
+  "offerings": [
+    {
+      "slug": "",
+      "name": "",
+      "type": "Service or Product",
+      "oneSentenceDefinition": "[Offering] is a [category] that [does what] for [whom].",
+      "audience": "",
+      "bestFor": [],
+      "notFor": [],
+      "useCases": [],
+      "price": {"amount": "", "currency": "", "unit": "", "validFrom": "YYYY-MM-DD"},
+      "url": "https://example.com/[offering]/"
+    }
+  ],
+  "people": [
+    {
+      "slug": "jane-doe",
+      "name": "",
+      "jobTitle": "",
+      "credentials": [
+        {
+          "name": "[qualification, licence or registration]",
+          "category": "[degree, licence or certification]",
+          "issuer": "",
+          "year": "",
+          "identifier": "[shown only with the person's consent]",
+          "verificationUrl": "[the issuer's public register or directory entry]",
+          "verifiedOn": "YYYY-MM-DD"
+        }
+      ],
+      "alumniOf": [],
+      "memberOf": [],
+      "knowsAbout": [],
+      "knowsLanguage": [],
+      "shortBio": "Under 50 words, used in bylines: the role, what qualifies them, and their first-hand experience of the topic.",
+      "fullBio": "For the author page: background, credentials, experience, the topics they cover, and how to contact them.",
+      "image": "https://example.com/images/people/jane-doe.jpg",
+      "sameAs": ["LinkedIn, ORCID, Google Scholar or professional-register URLs"],
+      "mayReview": ["topics this person is qualified to review"]
+    }
+  ],
+  "locations": [
+    {
+      "slug": "main-office",
+      "type": "LocalBusiness, or a more specific type such as Dentist or ProfessionalService",
+      "name": "",
+      "address": {"streetAddress": "", "addressLocality": "", "addressRegion": "", "postalCode": "", "addressCountry": ""},
+      "geo": {"latitude": "at least five decimal places", "longitude": "at least five decimal places"},
+      "telephone": "",
+      "openingHours": [],
+      "areaServed": [],
+      "amenities": [],
+      "googleBusinessProfile": ""
+    }
+  ],
+  "publicAssets": [
+    {
+      "asset": "[a place that restates these facts: Google Business Profile, LinkedIn page, a directory, an app store listing, the press kit, a sales deck]",
+      "url": "",
+      "editedBy": "[who can change it]",
+      "lastAligned": "YYYY-MM-DD",
+      "status": "aligned or needs update"
+    }
+  ]
+}

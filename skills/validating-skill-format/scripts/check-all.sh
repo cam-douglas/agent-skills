@@ -11,5 +11,6 @@ python3 -I skills/validating-skill-format/scripts/check_skills_test.py
 python3 -I skills/evaluating-skills/scripts/route_eval_test.py
 python3 -I skills/maintaining-a-skill-library/scripts/install_test.py
 python3 -I skills/setting-up-a-project/scripts/bootstrap_test.py
+python3 -I skills/auditing-site-seo/scripts/check_page_test.py
 node --test skills/enforcing-rules-in-code/scripts/*.test.mjs
 echo "all checks passed"

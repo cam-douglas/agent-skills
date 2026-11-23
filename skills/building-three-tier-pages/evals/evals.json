@@ -1,0 +1,72 @@
+[
+  {
+    "skills": [
+      "building-three-tier-pages"
+    ],
+    "query": "Add schema markup to our article template.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Generates one JSON-LD @graph per page with a unique absolute @id per node",
+      "Marks up only facts visible on the page, including reviewedBy on the WebPage node",
+      "Validates with check_page.py and names the Rich Results Test and Schema Markup Validator"
+    ]
+  },
+  {
+    "skills": [
+      "building-three-tier-pages"
+    ],
+    "query": "The service page feels cluttered, but we don't want to lose the SEO content. Can you restructure it?",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Keeps a short visible summary and moves the depth into details accordions",
+      "Keeps the accordion content in the server-rendered HTML rather than loading it on click"
+    ]
+  },
+  {
+    "skills": [
+      "building-three-tier-pages"
+    ],
+    "query": "Build an SEO page template for our case studies with an expandable technical section and JSON-LD.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Follows the three tiers from assets/three-tier-template.html",
+      "Renders the JSON-LD on the server with < escaped"
+    ]
+  },
+  {
+    "skills": [
+      "building-three-tier-pages"
+    ],
+    "query": "Write the copy for the new service page.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Loads writing-answer-first-content, not the markup skill"
+    ]
+  },
+  {
+    "skills": [
+      "building-three-tier-pages"
+    ],
+    "query": "Add a collapsible sidebar menu to the admin dashboard.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Does not load an SEO skill; an app UI component is not a page tier"
+    ]
+  },
+  {
+    "skills": [
+      "building-three-tier-pages"
+    ],
+    "query": "Add last-updated dates to our docs and make the sitemap lastmod values accurate.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Loads maintaining-content-freshness for the dates, not the markup skill"
+    ]
+  }
+]

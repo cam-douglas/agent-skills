@@ -1,0 +1,62 @@
+[
+  {
+    "skills": [
+      "mapping-topic-clusters"
+    ],
+    "query": "Plan the content for our bookkeeping site: which pages we need, the topic clusters and how they link together.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Writes docs/seo/topic-map.md from assets/topic-map.md",
+      "Plans one pillar page per core offering, with cluster pages that link back to it and to two or more siblings",
+      "Assigns every question to exactly one page"
+    ]
+  },
+  {
+    "skills": [
+      "mapping-topic-clusters"
+    ],
+    "query": "What questions should our site answer so Google's AI Mode and ChatGPT pick us up? Map them out.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Fans out each core topic by intent: how it works, comparison, transactional and follow-up",
+      "Marks each question as observed, with its source, or predicted",
+      "Does not invent search volumes"
+    ]
+  },
+  {
+    "skills": [
+      "mapping-topic-clusters"
+    ],
+    "query": "We serve six cities. How should we structure location pages without them becoming doorway pages?",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Plans location pages only where the business really operates, each with facts unique to that place",
+      "Links each location page to the services offered there, and back"
+    ]
+  },
+  {
+    "skills": [
+      "mapping-topic-clusters"
+    ],
+    "query": "Write the 'what is bookkeeping' page for our site.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Loads writing-answer-first-content to write the page, not the topic-mapping skill"
+    ]
+  },
+  {
+    "skills": [
+      "mapping-topic-clusters"
+    ],
+    "query": "Why are half of our pages not indexed by Google?",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Loads auditing-site-seo for the indexing problem, not the topic-mapping skill"
+    ]
+  }
+]

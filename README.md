@@ -2,7 +2,7 @@
 
 A portable context pack for AI coding agents. It has four parts:
 - one short instruction file that every agent loads
-- 24 skills that load only when a task needs them
+- 31 skills that load only when a task needs them
 - hooks that enforce the rules that must never be broken
 - per-project state and memory, so work carries over between sessions
 
@@ -49,7 +49,7 @@ This README is for people. Agents get their instructions from `AGENTS.md` and th
 agent-skills/
 ├── AGENTS.md     the global contract every agent loads on every request (under 60 lines)
 ├── README.md     this file
-└── skills/       24 skills, each with its own references, assets, scripts and evals
+└── skills/       31 skills, each with its own references, assets, scripts and evals
 ```
 
 Everything else lives inside the skill that owns it:
@@ -81,7 +81,7 @@ Agents get worse as their context fills up, so the pack loads as little as possi
 ### Three kinds of skill
 
 - **Global (18):** the agent picks one from the skill list whenever a task matches. The pack keeps this number at about 20 or fewer, because routing accuracy falls as the list grows.
-- **Stack (2):** `deploying-to-vercel` and `migrating-supabase-schema`. They're linked only into repos that use that platform, so other projects don't pay for their descriptions.
+- **Stack (9):** `deploying-to-vercel` and `migrating-supabase-schema` for those platforms, plus seven SEO skills for any website repo: `auditing-site-seo`, `mapping-topic-clusters`, `writing-answer-first-content`, `building-three-tier-pages`, `establishing-eeat-signals`, `maintaining-content-freshness` and `earning-brand-mentions`. Between them they cover ten capabilities for AI search, each owned by one skill; `auditing-site-seo/references/search-landscape.md` maps them. Stack skills are linked only into the repos that use them, so other projects don't pay for their descriptions.
 - **User-started (4):** `/launch-pipeline`, `/setting-up-a-project`, `/auditing-context-files` and `/maintaining-a-skill-library`. They're hidden from the model's list, and only you start them.
 
 ### Rules that must hold are enforced in code
@@ -125,6 +125,13 @@ A rule written in prose can be missed. So `AGENTS.md` states each critical rule 
 | `recording-memory` | Resuming work and recording state, blockers, decisions, runbooks and parallel tasks |
 | `deploying-to-vercel` *(stack)* | Vercel deploys, linking, env pulls and failed builds |
 | `migrating-supabase-schema` *(stack)* | Supabase migrations, and keeping local and remote migration history in sync |
+| `auditing-site-seo` *(stack)* | Auditing a website for search and AI-answer visibility (SEO, GEO, AEO, AI Overviews), using a page checker, fixing client-side rendering, and writing a prioritised fix plan |
+| `mapping-topic-clusters` *(stack)* | Planning a site's pages: pillar and cluster pages, query fan-out by intent, a glossary, real location pages and internal links |
+| `writing-answer-first-content` *(stack)* | Page copy that snippets, voice assistants and AI answers can extract: a self-contained answer in the first 100 words, answers of about 50 words, tables for complex data, and first-party facts |
+| `building-three-tier-pages` *(stack)* | Three-tier pages: a visible summary, depth in `<details>` accordions in the server HTML, and a JSON-LD graph that mirrors the page |
+| `establishing-eeat-signals` *(stack)* | Entity and E-E-A-T signals: one brand-facts file for the brand, offerings and audiences, verifiable credentials, local identifiers, an insight register and trust pages |
+| `maintaining-content-freshness` *(stack)* | Honest, automatic dates: one date source for visible dates, JSON-LD and sitemaps, change logs, IndexNow and a stale-page report |
+| `earning-brand-mentions` *(stack)* | Earned, disclosed mentions on Reddit, YouTube, niche publications and review sites, aligned profiles, and AI citation tracking |
 
 **Context files** (instructions, skills and hooks themselves)
 
@@ -221,7 +228,7 @@ It creates only what's missing, and it never overwrites a file:
 - a `docs/README.md` index
 - `.gitignore` entries for secret files
 - the git hooks
-- links to any stack skills the repo uses. These point at this machine's pack, so they're kept out of commits.
+- links to any stack skills the repo uses. These point at this machine's pack, so they're kept out of commits. The SEO skills are linked into any repo that looks like a website, such as one with a framework config, an `index.html` or a `robots.txt`. If a website repo isn't detected, add an item that matches it to the skills' `detect` lists, then run the script again.
 - `.cursorignore`, if you pass `--cursor`
 
 Two choices are yours:

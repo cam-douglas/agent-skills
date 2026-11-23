@@ -1,0 +1,60 @@
+[
+  {
+    "skills": [
+      "maintaining-content-freshness"
+    ],
+    "query": "Add 'last updated' dates to our docs, and make the sitemap lastmod dates accurate.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Creates one date source per page, set only for substantive changes, not file or deploy times",
+      "Renders the visible date, dateModified and the sitemap lastmod from that one source"
+    ]
+  },
+  {
+    "skills": [
+      "maintaining-content-freshness"
+    ],
+    "query": "Set up IndexNow pings and a weekly report of our stale pages.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Pings IndexNow only for URLs whose content changed, with the key in an environment variable",
+      "Schedules check_page.py --sitemap with --stale-days, copying the script into the repo for CI"
+    ]
+  },
+  {
+    "skills": [
+      "maintaining-content-freshness"
+    ],
+    "query": "The numbers on our pricing page keep going out of date. Automate them and show when they changed.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Renders the prices from their source of truth instead of copies in prose",
+      "Adds a dated change-log line and a new updated date when a price changes"
+    ]
+  },
+  {
+    "skills": [
+      "maintaining-content-freshness"
+    ],
+    "query": "Rewrite the pricing page so it answers the questions customers ask.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Loads writing-answer-first-content for the copy, not the freshness skill"
+    ]
+  },
+  {
+    "skills": [
+      "maintaining-content-freshness"
+    ],
+    "query": "Fix the time zone bug in our booking calendar.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Does not load an SEO skill; a calendar bug is not content freshness"
+    ]
+  }
+]
