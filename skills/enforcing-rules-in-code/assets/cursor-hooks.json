@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [{ "command": "node \"{{HOOKS}}/policy.mjs\"", "timeout": 10, "failClosed": true }],
+    "beforeReadFile": [{ "command": "node \"{{HOOKS}}/policy.mjs\"", "timeout": 10, "failClosed": true }],
+    "beforeShellExecution": [{ "command": "node \"{{HOOKS}}/policy.mjs\"", "timeout": 10, "failClosed": true }],
+    "beforeMCPExecution": [{ "command": "node \"{{HOOKS}}/policy.mjs\"", "timeout": 10, "failClosed": true }],
+    "subagentStart": [{ "command": "node \"{{HOOKS}}/policy.mjs\"", "timeout": 10, "failClosed": true }],
+    "sessionStart": [{ "command": "node \"{{HOOKS}}/policy.mjs\"", "timeout": 10 }],
+    "stop": [{ "command": "node \"{{HOOKS}}/policy.mjs\"", "timeout": 10 }]
+  }
+}

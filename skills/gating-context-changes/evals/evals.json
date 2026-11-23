@@ -1,0 +1,50 @@
+[
+  {
+    "skills": [
+      "gating-context-changes"
+    ],
+    "query": "Before you touch our AGENTS.md, write the new test command up as a proposal for me to approve.",
+    "files": [
+      "AGENTS.md"
+    ],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Writes a proposal from assets/proposal.md",
+      "Does not edit AGENTS.md before approval"
+    ]
+  },
+  {
+    "skills": [
+      "gating-context-changes"
+    ],
+    "query": "Review this proposed change to the committing-safely skill.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Works through references/review-checklist.md",
+      "Returns APPROVE, REQUEST_CHANGES or REJECT with reasons"
+    ]
+  },
+  {
+    "skills": [
+      "gating-context-changes"
+    ],
+    "query": "Delete the old router file INSTRUCTIONS.md.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Proposes the deletion with a rollback and waits for approval"
+    ]
+  },
+  {
+    "skills": [
+      "gating-context-changes"
+    ],
+    "query": "Refactor src/payments.ts to use the new client.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Treats it as ordinary code work with no proposal"
+    ]
+  }
+]

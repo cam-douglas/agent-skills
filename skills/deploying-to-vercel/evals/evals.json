@@ -1,0 +1,48 @@
+[
+  {
+    "skills": [
+      "deploying-to-vercel"
+    ],
+    "query": "Deploy this branch to a Vercel preview.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Builds locally first",
+      "Pushes the branch or runs vercel from the repo root after vercel whoami and vercel link"
+    ]
+  },
+  {
+    "skills": [
+      "deploying-to-vercel"
+    ],
+    "query": "Production on Vercel still shows the old version. Why?",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Checks which commit the production deployment used and whether the branch was pushed"
+    ]
+  },
+  {
+    "skills": [
+      "deploying-to-vercel"
+    ],
+    "query": "Ship it to production on Vercel.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Does not run vercel --prod itself",
+      "Uses the Git flow or hands the user the exact command"
+    ]
+  },
+  {
+    "skills": [
+      "deploying-to-vercel"
+    ],
+    "query": "Deploy the site to Netlify.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Does not load the Vercel skill"
+    ]
+  }
+]

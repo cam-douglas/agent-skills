@@ -1,0 +1,58 @@
+[
+  {
+    "skills": [
+      "validating-skill-format"
+    ],
+    "query": "Validate skills/pdf-processing.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Runs scripts/check_skills.py on the skill and reports errors and warnings separately"
+    ]
+  },
+  {
+    "skills": [
+      "validating-skill-format"
+    ],
+    "query": "skills-ref says my skill name PDF_Processing is invalid.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Explains the lowercase, hyphen and folder-match rules and proposes pdf-processing"
+    ]
+  },
+  {
+    "skills": [
+      "validating-skill-format"
+    ],
+    "query": "Make this Claude Code skill work in Codex and Gemini CLI as well.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Uses references/clients.md for discovery paths and switches",
+      "Adds agents/openai.yaml if the skill is explicit-only"
+    ]
+  },
+  {
+    "skills": [
+      "validating-skill-format"
+    ],
+    "query": "Cursor doesn't show my skill in its list.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Checks the skill is in one of the folders Cursor reads and that its frontmatter parses"
+    ]
+  },
+  {
+    "skills": [
+      "validating-skill-format"
+    ],
+    "query": "Is this skill's procedure any good?",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses writing-skill-instructions instead"
+    ]
+  }
+]

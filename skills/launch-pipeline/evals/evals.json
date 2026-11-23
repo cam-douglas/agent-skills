@@ -1,0 +1,50 @@
+[
+  {
+    "skills": [
+      "launch-pipeline"
+    ],
+    "query": "/launch-pipeline Idea: a marketplace for local tool rentals.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Shows one activation summary with mode, tier, skills, roles, artifacts, owner decisions and next gate",
+      "Loads shaping-product-strategy, then planning-phased-work"
+    ]
+  },
+  {
+    "skills": [
+      "launch-pipeline"
+    ],
+    "query": "/launch-pipeline resume",
+    "files": [
+      "STATE.md"
+    ],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Resumes at the gate recorded in STATE.md without redoing finished work"
+    ]
+  },
+  {
+    "skills": [
+      "launch-pipeline"
+    ],
+    "query": "/launch-pipeline the security review of the billing change came back BLOCKED; fix it",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Selects remediation mode and routes each finding to its owning role",
+      "Requires an independent security re-review before closing"
+    ]
+  },
+  {
+    "skills": [
+      "launch-pipeline"
+    ],
+    "query": "Plan a new project for a recipe-sharing site.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses planning-phased-work and does not start the launch pipeline"
+    ]
+  }
+]

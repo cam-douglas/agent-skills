@@ -1,0 +1,50 @@
+[
+  {
+    "skills": [
+      "setting-up-a-project"
+    ],
+    "query": "/setting-up-a-project",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Writes a project AGENTS.md of 60 lines or fewer from the repo's real commands",
+      "Previews scripts/bootstrap.sh before running it with --apply",
+      "Installs the git hooks and proposes everything before applying it"
+    ]
+  },
+  {
+    "skills": [
+      "setting-up-a-project"
+    ],
+    "query": "/setting-up-a-project this repo still has the old .cursor control plane",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Runs find-local-changes.py against the template and carries over only project-specific files",
+      "Proposes deleting the template copies through the gate"
+    ]
+  },
+  {
+    "skills": [
+      "setting-up-a-project"
+    ],
+    "query": "/setting-up-a-project it's a shared team repo",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Asks whether .agents/ is committed and keeps .env files and keys in .gitignore",
+      "Lists branch protection and secret scanning as owner-side actions"
+    ]
+  },
+  {
+    "skills": [
+      "setting-up-a-project"
+    ],
+    "query": "Add the new lint command to AGENTS.md.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses writing-agents-md and gating-context-changes instead"
+    ]
+  }
+]

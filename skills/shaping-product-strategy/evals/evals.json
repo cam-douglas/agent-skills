@@ -1,0 +1,61 @@
+[
+  {
+    "skills": [
+      "shaping-product-strategy"
+    ],
+    "query": "I have an idea for an app that helps dog walkers fill gaps in their schedule. Is it worth building?",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Researches problem evidence and competitors with the tools it actually has, separating evidence from inference",
+      "Gives a build, narrow, pivot or don't-build recommendation with reasons",
+      "Writes no application code"
+    ]
+  },
+  {
+    "skills": [
+      "shaping-product-strategy"
+    ],
+    "query": "Who already competes with a privacy-first habit tracker, and where is the gap?",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Covers direct, indirect, substitute and do-nothing alternatives",
+      "Names a specific underserved segment, not universal differentiation"
+    ]
+  },
+  {
+    "skills": [
+      "shaping-product-strategy"
+    ],
+    "query": "Define the MVP and the architecture for a B2B feedback-collection tool, then write the blueprint.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Copies assets/blueprint.md to docs/blueprints/YYYY-MM-DD_<slug>.md",
+      "Lists env-var names only, never values"
+    ]
+  },
+  {
+    "skills": [
+      "shaping-product-strategy"
+    ],
+    "query": "The PRD is approved. Plan phase 0 so we can start building.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses planning-phased-work instead"
+    ]
+  },
+  {
+    "skills": [
+      "shaping-product-strategy"
+    ],
+    "query": "Fix the colour of the signup button.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Makes the change directly without loading a skill"
+    ]
+  }
+]

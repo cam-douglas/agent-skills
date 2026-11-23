@@ -1,0 +1,3 @@
+# Codex: keep this skill out of implicit routing; the user starts it with /setting-up-a-project.
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,50 @@
+[
+  {
+    "skills": [
+      "auditing-context-files"
+    ],
+    "query": "/auditing-context-files",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Inventories every loadable file with tokens",
+      "Reports findings with file and line evidence",
+      "Edits no files"
+    ]
+  },
+  {
+    "skills": [
+      "auditing-context-files"
+    ],
+    "query": "/auditing-context-files ~/old-agent-config",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Finds always-on files loaded twice and maps legacy .mdc rules to new homes",
+      "Ranks proposed changes by tokens saved and risk"
+    ]
+  },
+  {
+    "skills": [
+      "auditing-context-files"
+    ],
+    "query": "/auditing-context-files focus on whether our skill descriptions overlap",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Lists the model-invocable skills and flags description pairs that could match the same request",
+      "Edits no files"
+    ]
+  },
+  {
+    "skills": [
+      "auditing-context-files"
+    ],
+    "query": "Trim this AGENTS.md.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses writing-agents-md and does not run a full audit"
+    ]
+  }
+]

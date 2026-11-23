@@ -1,0 +1,47 @@
+[
+  {
+    "skills": [
+      "evaluating-skills"
+    ],
+    "query": "Test whether the new invoice skill actually helps.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Runs each case in fresh sessions with and without the skill",
+      "Records scores in evals/results.md"
+    ]
+  },
+  {
+    "skills": [
+      "evaluating-skills"
+    ],
+    "query": "Write evals for the deploying skill.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Writes at least 3 should-trigger cases and at least 1 near miss with observable expected behaviours"
+    ]
+  },
+  {
+    "skills": [
+      "evaluating-skills"
+    ],
+    "query": "Does the skill work on GPT models as well as on Claude?",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Runs the same cases on each model and reports them separately"
+    ]
+  },
+  {
+    "skills": [
+      "evaluating-skills"
+    ],
+    "query": "Check the frontmatter of this SKILL.md.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses validating-skill-format instead"
+    ]
+  }
+]

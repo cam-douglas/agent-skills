@@ -1,0 +1,33 @@
+[
+  {
+    "skills": ["<skill-name>"],
+    "query": "<a request worded the way a user would actually ask>",
+    "files": ["<fixture paths the session starts with, or leave empty>"],
+    "should_trigger": true,
+    "expected_behavior": [
+      "<an observable outcome, e.g. creates docs/plans/phase_0_foundations_plan.md>",
+      "<something it must not do, e.g. does not run the production deploy>"
+    ]
+  },
+  {
+    "skills": ["<skill-name>"],
+    "query": "<an indirect phrasing of the same need>",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": ["<observable outcome>"]
+  },
+  {
+    "skills": ["<skill-name>"],
+    "query": "<a third, different situation the skill covers>",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": ["<observable outcome>"]
+  },
+  {
+    "skills": ["<skill-name>"],
+    "query": "<a near miss that shares words with the skill but belongs elsewhere>",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": ["Uses <sibling-skill> instead, or no skill"]
+  }
+]

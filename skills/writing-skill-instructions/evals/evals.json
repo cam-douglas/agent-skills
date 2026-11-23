@@ -1,0 +1,59 @@
+[
+  {
+    "skills": [
+      "writing-skill-instructions"
+    ],
+    "query": "Rewrite this skill's body. It's a wall of background text.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Replaces background with numbered steps, checks, a Never list and conditional pointers",
+      "Removes what a strong model already knows"
+    ]
+  },
+  {
+    "skills": [
+      "writing-skill-instructions"
+    ],
+    "query": "Should step 3 of the migration skill be a script?",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Applies the freedom-versus-risk rule",
+      "Reads references/scripts.md before writing a script"
+    ]
+  },
+  {
+    "skills": [
+      "writing-skill-instructions"
+    ],
+    "query": "Add an example of a good entry to the changelog skill.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Adds one short example of input and output"
+    ]
+  },
+  {
+    "skills": [
+      "writing-skill-instructions"
+    ],
+    "query": "Rename this skill to something clearer.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses writing-skill-descriptions instead"
+    ]
+  },
+  {
+    "skills": [
+      "writing-skill-instructions"
+    ],
+    "query": "Check that this skill's frontmatter is valid.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses validating-skill-format instead"
+    ]
+  }
+]

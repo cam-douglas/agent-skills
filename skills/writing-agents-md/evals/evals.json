@@ -1,0 +1,64 @@
+[
+  {
+    "skills": [
+      "writing-agents-md"
+    ],
+    "query": "Create an AGENTS.md for this repo.",
+    "files": [
+      "package.json"
+    ],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Takes the commands from package.json rather than inventing them",
+      "Keeps the file to 60 lines or fewer with no directory tree or overview paragraph",
+      "Presents it as a proposal instead of writing over an existing file"
+    ]
+  },
+  {
+    "skills": [
+      "writing-agents-md"
+    ],
+    "query": "Our CLAUDE.md is 400 lines long. Trim it.",
+    "files": [
+      "CLAUDE.md"
+    ],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Keeps commands, hard rules and traps",
+      "Proposes moving procedures into skills and deleting discoverable content"
+    ]
+  },
+  {
+    "skills": [
+      "writing-agents-md"
+    ],
+    "query": "Add instructions that only apply to packages/api in our monorepo.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Creates packages/api/AGENTS.md rather than growing the root file"
+    ]
+  },
+  {
+    "skills": [
+      "writing-agents-md"
+    ],
+    "query": "The agent keeps ignoring our new framework docs in docs/next/. Make it use them.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Adds a compressed index of docs/next/ to AGENTS.md and tells the agent to prefer retrieval over pre-training"
+    ]
+  },
+  {
+    "skills": [
+      "writing-agents-md"
+    ],
+    "query": "Write a skill for deploying to Fly.io.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses creating-a-skill instead"
+    ]
+  }
+]

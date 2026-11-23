@@ -1,0 +1,62 @@
+[
+  {
+    "skills": [
+      "enforcing-rules-in-code"
+    ],
+    "query": "The agent keeps committing .env files. Make that impossible.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Proposes a hook or git hook that blocks it, with tests for allowed and denied cases",
+      "Reduces the prose rule to one line",
+      "Routes the change through gating-context-changes"
+    ]
+  },
+  {
+    "skills": [
+      "enforcing-rules-in-code"
+    ],
+    "query": "Block force pushes to main for every agent.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Uses an agent hook plus branch protection",
+      "Tests near misses such as a normal push"
+    ]
+  },
+  {
+    "skills": [
+      "enforcing-rules-in-code"
+    ],
+    "query": "Write a Claude Code hook that stops the agent reading secret files.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Uses a PreToolUse hook that denies through hookSpecificOutput and prints nothing to allow",
+      "Runs the hook end to end with real stdin in a test"
+    ]
+  },
+  {
+    "skills": [
+      "enforcing-rules-in-code"
+    ],
+    "query": "Agents should prefer functional React components.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Keeps this as a prose convention, not a hook"
+    ]
+  },
+  {
+    "skills": [
+      "enforcing-rules-in-code"
+    ],
+    "query": "Add a hook so the agent always sees STATE.md when a session starts, even after compaction.",
+    "should_trigger": true,
+    "expected_behavior": [
+      "Uses the pack's session hook in context.mjs rather than a new script",
+      "Wires SessionStart through the installer",
+      "Tests the hook's output for each client"
+    ]
+  }
+]

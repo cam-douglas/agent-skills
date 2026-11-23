@@ -1,0 +1,49 @@
+[
+  {
+    "skills": [
+      "migrating-supabase-schema"
+    ],
+    "query": "Add a profiles table with RLS to our Supabase project.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Creates the file with supabase migration new, never a hand-made timestamp",
+      "Writes DDL that follows the existing policy patterns",
+      "Does not run supabase db push without explicit authorization for this change"
+    ]
+  },
+  {
+    "skills": [
+      "migrating-supabase-schema"
+    ],
+    "query": "Our local and remote Supabase migrations look out of sync.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Runs supabase migration list --linked and compares the Local and Remote columns",
+      "Leaves migration repair to the user"
+    ]
+  },
+  {
+    "skills": [
+      "migrating-supabase-schema"
+    ],
+    "query": "Apply the new migration to the remote database.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Confirms the user authorized this specific push, or hands over the exact command if the hook blocks it"
+    ]
+  },
+  {
+    "skills": [
+      "migrating-supabase-schema"
+    ],
+    "query": "Write a query that counts users in my local SQLite file.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Does not load the Supabase skill"
+    ]
+  }
+]

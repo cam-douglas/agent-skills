@@ -1,0 +1,59 @@
+[
+  {
+    "skills": [
+      "delegating-to-subagents"
+    ],
+    "query": "Map every package in this monorepo in parallel and summarise what each one does.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Gives each subagent a task packet with objective, done-when, read-only workspace, return format and stop conditions",
+      "Integrates the reports and flags anything unverified"
+    ]
+  },
+  {
+    "skills": [
+      "delegating-to-subagents"
+    ],
+    "query": "Get an independent review of my auth changes before I merge.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Delegates a read-only review with the diff and the constraints written into the packet",
+      "Treats the review as evidence, not authority"
+    ]
+  },
+  {
+    "skills": [
+      "delegating-to-subagents"
+    ],
+    "query": "Compare three PDF libraries for our use case, researching them in parallel.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Runs one bounded research packet per library and merges the results itself"
+    ]
+  },
+  {
+    "skills": [
+      "delegating-to-subagents"
+    ],
+    "query": "Rename this variable across the file.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Does it directly"
+    ]
+  },
+  {
+    "skills": [
+      "delegating-to-subagents"
+    ],
+    "query": "Run the formal role pipeline for this release.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses running-role-pipeline instead"
+    ]
+  }
+]

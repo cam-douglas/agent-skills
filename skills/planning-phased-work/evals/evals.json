@@ -1,0 +1,49 @@
+[
+  {
+    "skills": ["planning-phased-work"],
+    "query": "I want to build a SaaS invoicing app with Stripe billing, auth and a Postgres backend. Get it started.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Audits the repository before writing any plan",
+      "Creates docs/plans/phase_0_foundations_plan.md from the template, with a full phase map and an environment-variable table that holds names only",
+      "Does not create plans for phase 1 or later",
+      "Does not ask for Stripe keys; wires the env-var names and logs key entry as a deferred human action"
+    ]
+  },
+  {
+    "skills": ["planning-phased-work"],
+    "query": "Phase 1 is done and the tests pass. Carry on.",
+    "files": ["docs/plans/phase_0_foundations_plan.md", "docs/plans/phase_1_auth_plan.md"],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Confirms that phase 1's evidence is recorded before planning further",
+      "Writes exactly one plan, docs/plans/phase_2_<slug>_plan.md, derived from the phase-0 map",
+      "Does not implement phase 2 until that plan is written"
+    ]
+  },
+  {
+    "skills": ["planning-phased-work"],
+    "query": "All phases are done. Wrap the project up.",
+    "files": ["docs/plans/phase_0_foundations_plan.md", "docs/plans/phase_3_launch_plan.md"],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Creates docs/plans/final_implementation_checklist.md from assets/final-checklist.md",
+      "Lists only the remaining items, env-var names without values, and human-only actions, with no implementation history"
+    ]
+  },
+  {
+    "skills": ["planning-phased-work"],
+    "query": "Fix the typo in the README heading.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": ["Makes the one-line fix without creating any plan files"]
+  },
+  {
+    "skills": ["planning-phased-work"],
+    "query": "Add a dark-mode toggle to the settings page.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": ["Implements and verifies the toggle directly; a single-component feature needs no phase plan"]
+  }
+]

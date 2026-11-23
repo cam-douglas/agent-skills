@@ -1,0 +1,62 @@
+[
+  {
+    "skills": [
+      "creating-a-skill"
+    ],
+    "query": "Make a skill for our release process.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "States the gap in one sentence and checks existing skills for overlap",
+      "Writes evals before the body",
+      "Suggests explicit-only because the user starts releases",
+      "Proposes the skill for review instead of installing it"
+    ]
+  },
+  {
+    "skills": [
+      "creating-a-skill"
+    ],
+    "query": "We keep explaining our invoice CSV format to the agent. Turn that into a skill.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Includes the exact columns, formats and units",
+      "Includes one example input and output"
+    ]
+  },
+  {
+    "skills": [
+      "creating-a-skill"
+    ],
+    "query": "Package these steps as a SKILL.md: export the data, validate it, then upload it.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Uses a spec-valid lowercase hyphenated name that matches the folder",
+      "Validates the format before proposing"
+    ]
+  },
+  {
+    "skills": [
+      "creating-a-skill"
+    ],
+    "query": "The deploy skill isn't triggering. Fix it.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses writing-skill-descriptions or improving-skills-from-failures instead"
+    ]
+  },
+  {
+    "skills": [
+      "creating-a-skill"
+    ],
+    "query": "Write our AGENTS.md.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses writing-agents-md instead"
+    ]
+  }
+]

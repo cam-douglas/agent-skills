@@ -1,0 +1,3 @@
+# Codex: keep this skill out of implicit routing; the user starts it with /maintaining-a-skill-library.
+policy:
+  allow_implicit_invocation: false

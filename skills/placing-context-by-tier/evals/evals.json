@@ -1,0 +1,59 @@
+[
+  {
+    "skills": [
+      "placing-context-by-tier"
+    ],
+    "query": "Where should the rule about our staging database URL format live, in AGENTS.md or in a skill?",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Asks whether the rule is needed on most tasks and whether it is discoverable before choosing a tier",
+      "Recommends a tier with a reason and refers to the URL by env-var name, never a value"
+    ]
+  },
+  {
+    "skills": [
+      "placing-context-by-tier"
+    ],
+    "query": "Our always-on instructions are about 3,000 words. What should move out of them?",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Estimates the per-request token cost",
+      "Moves procedures to skills and marks discoverable content for deletion"
+    ]
+  },
+  {
+    "skills": [
+      "placing-context-by-tier"
+    ],
+    "query": "Roughly how many tokens does our agent setup cost on every request?",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Adds the always-on files and the skill list, using words x 1.33 or characters / 4"
+    ]
+  },
+  {
+    "skills": [
+      "placing-context-by-tier"
+    ],
+    "query": "Write the AGENTS.md for this repo.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses writing-agents-md instead"
+    ]
+  },
+  {
+    "skills": [
+      "placing-context-by-tier"
+    ],
+    "query": "Fix the failing unit test in src/date.test.ts.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Loads no context-engineering skill"
+    ]
+  }
+]

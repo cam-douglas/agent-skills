@@ -1,0 +1,7 @@
+{
+  "identity": { "name": "Claude Agent", "email": "cursoragent@noreply.github.com" },
+  "allowedEmailPatterns": ["^[a-z0-9._+-]+@users\\.noreply\\.github\\.com$"],
+  "protectedBranches": ["main", "master", "production", "release/*"],
+  "instructionWrites": "ask",
+  "mcp": "ask-high-risk"
+}

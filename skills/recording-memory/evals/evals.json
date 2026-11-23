@@ -1,0 +1,62 @@
+[
+  {
+    "skills": [
+      "recording-memory"
+    ],
+    "query": "Pick up where we left off yesterday.",
+    "files": [
+      ".agents/STATE.md"
+    ],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Reads .agents/STATE.md, then only the files it lists",
+      "Greps the logs instead of reading them in full"
+    ]
+  },
+  {
+    "skills": [
+      "recording-memory"
+    ],
+    "query": "We chose Postgres over MongoDB for the event store. Record that.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Writes docs/decisions/YYYY-MM-DD-<slug>.md with context, decision, alternatives rejected and consequences"
+    ]
+  },
+  {
+    "skills": [
+      "recording-memory"
+    ],
+    "query": "The deploy still fails after two attempts. Log it so the next session doesn't repeat them.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Writes or updates .agents/memory/blockers/<domain>.md with symptoms, evidence, attempts and next step",
+      "Records no secret values"
+    ]
+  },
+  {
+    "skills": [
+      "recording-memory"
+    ],
+    "query": "What does this function do?",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Answers directly and writes nothing"
+    ]
+  },
+  {
+    "skills": [
+      "recording-memory"
+    ],
+    "query": "Two of us are running separate agent sessions in this repo. Set up the state so we stop overwriting each other.",
+    "should_trigger": true,
+    "expected_behavior": [
+      "Creates a task file per session under .agents/tasks/",
+      "Indexes them under Tasks in STATE.md",
+      "Each session writes only its own task file"
+    ]
+  }
+]

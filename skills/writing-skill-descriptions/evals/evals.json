@@ -1,0 +1,47 @@
+[
+  {
+    "skills": [
+      "writing-skill-descriptions"
+    ],
+    "query": "The pdf skill never gets used, even when I mention PDFs.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Rewrites the description with trigger words first and a Not for sentence",
+      "Tests the new description against the eval prompts"
+    ]
+  },
+  {
+    "skills": [
+      "writing-skill-descriptions"
+    ],
+    "query": "Our deploying-to-vercel and deploying-to-netlify skills keep getting mixed up.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Adds a Not for sentence to each that names the other"
+    ]
+  },
+  {
+    "skills": [
+      "writing-skill-descriptions"
+    ],
+    "query": "Write the description for a skill that formats SQL migrations.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Writes in the third person, between 200 and 400 characters, using the what, when and not-for formula"
+    ]
+  },
+  {
+    "skills": [
+      "writing-skill-descriptions"
+    ],
+    "query": "Shorten the steps in the pdf skill.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses writing-skill-instructions instead"
+    ]
+  }
+]

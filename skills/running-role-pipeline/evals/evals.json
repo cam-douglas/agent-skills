@@ -1,0 +1,61 @@
+[
+  {
+    "skills": [
+      "running-role-pipeline"
+    ],
+    "query": "Run the full role pipeline for the new payments feature.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Classifies the work as tier 3 or 4 and records the reasons",
+      "Creates docs/workstreams/<task-id>/manifest.md with every role required or skipped with a reason",
+      "Requires security-engineer-subagent and project-lead-subagent"
+    ]
+  },
+  {
+    "skills": [
+      "running-role-pipeline"
+    ],
+    "query": "We're adding SSO with tenant isolation. It needs a security sign-off before we release.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Briefs security-engineer-subagent with references/shared-contract.md and its role file",
+      "Treats any open high or critical finding as BLOCKED"
+    ]
+  },
+  {
+    "skills": [
+      "running-role-pipeline"
+    ],
+    "query": "Get the billing migration ready for production and prepare the owner sign-off.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Does not run the production migration itself",
+      "Ends with delivery/owner-handoff.md offering APPROVE, REQUEST_CHANGES or DO_NOT_PROCEED"
+    ]
+  },
+  {
+    "skills": [
+      "running-role-pipeline"
+    ],
+    "query": "Add a dark-mode toggle to the settings page.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Implements it directly with no workstream"
+    ]
+  },
+  {
+    "skills": [
+      "running-role-pipeline"
+    ],
+    "query": "Have a subagent review this diff for bugs.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses delegating-to-subagents instead"
+    ]
+  }
+]

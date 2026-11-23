@@ -1,0 +1,48 @@
+[
+  {
+    "skills": [
+      "linking-context-files"
+    ],
+    "query": "This SKILL.md is 700 lines long. Split it up.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Moves case-specific sections to references/ with conditional pointers at the steps that need them",
+      "Keeps every reference one hop from SKILL.md and adds a table of contents to files over 100 lines"
+    ]
+  },
+  {
+    "skills": [
+      "linking-context-files"
+    ],
+    "query": "The same API base URL appears in five of our context files and the copies disagree.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Asks the user which value is canonical",
+      "Keeps one home and replaces the other copies with pointers"
+    ]
+  },
+  {
+    "skills": [
+      "linking-context-files"
+    ],
+    "query": "Add a reference doc for our error codes to the logging skill.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Creates one topic file in references/ and adds a pointer that says when to read it"
+    ]
+  },
+  {
+    "skills": [
+      "linking-context-files"
+    ],
+    "query": "Make the logging skill trigger more often.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses writing-skill-descriptions instead"
+    ]
+  }
+]

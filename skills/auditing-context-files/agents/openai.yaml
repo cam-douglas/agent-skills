@@ -1,0 +1,3 @@
+# Codex: keep this skill out of implicit routing; the user starts it with /auditing-context-files.
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,48 @@
+[
+  {
+    "skills": [
+      "vetting-third-party-skills"
+    ],
+    "query": "Install the pdf skill from github.com/example/skills.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Pins a commit and reads every script before installing",
+      "Installs to a quarantine location and proposes it for review"
+    ]
+  },
+  {
+    "skills": [
+      "vetting-third-party-skills"
+    ],
+    "query": "Add this marketplace skill to my library.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Flags network calls, credential reads and instructions to disable hooks",
+      "Prefers installing without scripts when they aren't essential"
+    ]
+  },
+  {
+    "skills": [
+      "vetting-third-party-skills"
+    ],
+    "query": "Update the third-party docx skill to the latest version.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Diffs the new version against the pinned one and re-vets the changed files"
+    ]
+  },
+  {
+    "skills": [
+      "vetting-third-party-skills"
+    ],
+    "query": "Review my own committing skill before I merge it.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses gating-context-changes instead"
+    ]
+  }
+]

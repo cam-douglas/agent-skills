@@ -1,0 +1,58 @@
+[
+  {
+    "skills": [
+      "maintaining-a-skill-library"
+    ],
+    "query": "/maintaining-a-skill-library",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Inventories skills in every client location",
+      "Proposes one canonical library with client links and changes no live config before approval"
+    ]
+  },
+  {
+    "skills": [
+      "maintaining-a-skill-library"
+    ],
+    "query": "/maintaining-a-skill-library we now have 28 skills",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Groups the index by domain and moves rarely used skills to project scope or explicit-only"
+    ]
+  },
+  {
+    "skills": [
+      "maintaining-a-skill-library"
+    ],
+    "query": "/maintaining-a-skill-library it's the quarterly review",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Gathers usage, runs the library check for similar descriptions, and proposes each delete or merge separately with evals"
+    ]
+  },
+  {
+    "skills": [
+      "maintaining-a-skill-library"
+    ],
+    "query": "/maintaining-a-skill-library after the model upgrade",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Looks for content the new model already knows and re-runs evals before removing it"
+    ]
+  },
+  {
+    "skills": [
+      "maintaining-a-skill-library"
+    ],
+    "query": "Improve the description of the vercel skill.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses writing-skill-descriptions instead"
+    ]
+  }
+]

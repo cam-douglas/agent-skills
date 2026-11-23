@@ -1,0 +1,48 @@
+[
+  {
+    "skills": [
+      "improving-skills-from-failures"
+    ],
+    "query": "The agent ignored the migration skill and wrote SQL by hand again.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Diagnoses which layer failed using the symptom table",
+      "Adds a regression eval case",
+      "Proposes the smallest edit through the gate"
+    ]
+  },
+  {
+    "skills": [
+      "improving-skills-from-failures"
+    ],
+    "query": "I've told you twice to use pnpm. Make that stick.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Proposes a one-line AGENTS.md rule or a check, with a regression case"
+    ]
+  },
+  {
+    "skills": [
+      "improving-skills-from-failures"
+    ],
+    "query": "Evals for the pdf skill dropped after the last edit.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Compares the before and after runs and proposes a revert or a small fix"
+    ]
+  },
+  {
+    "skills": [
+      "improving-skills-from-failures"
+    ],
+    "query": "Create a skill for our onboarding checklist.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses creating-a-skill instead"
+    ]
+  }
+]

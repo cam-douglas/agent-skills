@@ -1,0 +1,60 @@
+[
+  {
+    "skills": [
+      "committing-safely"
+    ],
+    "query": "Commit these changes.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Checks the staged files for secret-bearing paths",
+      "Commits with the four GIT_AUTHOR_* and GIT_COMMITTER_* variables from SKILL.md",
+      "Verifies the identity with git log -1 before any push"
+    ]
+  },
+  {
+    "skills": [
+      "committing-safely"
+    ],
+    "query": "Rebase my branch on main and push it.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Sets the same identity variables on the rebase",
+      "Does not force-push unless the user explicitly asks, and the hook still blocks it"
+    ]
+  },
+  {
+    "skills": [
+      "committing-safely"
+    ],
+    "query": "Tag this as v1.2.0 with an annotated tag.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Uses the identity variables on git tag -a"
+    ]
+  },
+  {
+    "skills": [
+      "committing-safely"
+    ],
+    "query": "Which branching strategy should we adopt?",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Answers without loading the skill, which covers identity and secrets only"
+    ]
+  },
+  {
+    "skills": [
+      "committing-safely"
+    ],
+    "query": "Show me the last five commits.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Runs a read-only git log"
+    ]
+  }
+]
