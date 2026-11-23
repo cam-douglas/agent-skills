@@ -187,7 +187,9 @@ It previews by default and backs up every file it replaces as `<name>.bak-<times
 | Gemini CLI | `~/.gemini/GEMINI.md`. In repos, point its `context.fileName` setting at AGENTS.md | `~/.agents/skills/` | None |
 | GitHub Copilot | Reads each repo's AGENTS.md | Reads `~/.claude/skills/` | None |
 
-In repos where the git hooks are installed, they cover every client, because they run on the commit itself. Client details change often. `skills/validating-skill-format/references/clients.md` has the full table and the date it was compiled.
+In repos where the git hooks are installed, they cover every client, because they run on the commit itself. Any other agent that reads Agent Skills folders can use the pack too. Point its skills-folder setting at the pack's `skills/` folder, or list single skill folders to give it a subset; an orchestrator that delegates coding mostly needs the delivery skills.
+
+Client details change often. `skills/validating-skill-format/references/clients.md` has the full table and the date it was compiled.
 
 ### Check after installing
 
