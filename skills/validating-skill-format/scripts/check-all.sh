@@ -4,7 +4,8 @@ set -eu
 # Run from a git hook, this inherits GIT_DIR, GIT_INDEX_FILE and the like. The tests build their own
 # throwaway repos, so drop those variables, or the tests would act on this repo instead.
 unset $(git rev-parse --local-env-vars)
-cd "$(CDPATH= cd -- "$(dirname -- "$0")/../../.." && pwd)"
+# -P resolves the ~/.agents links, so this checks the pack itself and not everything else in ~/.agents.
+cd "$(CDPATH= cd -P -- "$(dirname -- "$0")" && cd ../../.. && pwd)"
 python3 -I skills/validating-skill-format/scripts/check_skills.py library .
 python3 -I skills/validating-skill-format/scripts/check_skills_test.py
 python3 -I skills/evaluating-skills/scripts/route_eval_test.py

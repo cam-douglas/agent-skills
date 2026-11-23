@@ -1,7 +1,7 @@
 // Tests for rules.mjs and policy.mjs. Run: node --test scripts/*.test.mjs
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync, mkdirSync } from "node:fs";
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync, symlinkSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -142,6 +142,17 @@ test("MCP tools and subagents", () => {
   assert.equal(checkMcp({ name: "mcp__vercel__deploy_to_vercel", input: {} }, { ...config, mcp: "off" }).decision, "allow");
   assert.equal(checkSubagent("Deploy the release to production").decision, "ask");
   assert.equal(checkSubagent("Review the production deploy plan").decision, "allow");
+});
+
+test("the hooks still run when started through a link, as the installer wires them", () => {
+  const linked = join(mkdtempSync(join(tmpdir(), "policy-link-")), "scripts");
+  symlinkSync(HOOKS_DIR, linked);
+  const hook = (script, input, env) => spawnSync(process.execPath, [join(linked, script), ...(input.args ?? [])],
+    { cwd: repo, input: JSON.stringify(input), encoding: "utf8", env: { ...process.env, ...env } });
+  const verdict = hook("policy.mjs", { hook_event_name: "PreToolUse", cwd: repo, tool_name: "Bash", tool_input: { command: "git commit --no-verify -m x" } });
+  assert.equal(JSON.parse(verdict.stdout).hookSpecificOutput.permissionDecision, "deny", "an empty reply would mean the hook never ran");
+  const who = { GIT_AUTHOR_NAME: "P", GIT_AUTHOR_EMAIL: "person@example.com", GIT_COMMITTER_NAME: "P", GIT_COMMITTER_EMAIL: "person@example.com" };
+  assert.notEqual(hook("git-guard.mjs", { args: ["identity"] }, who).status, 0, "the git guard runs through the link too");
 });
 
 test("policy.mjs answers each client in its own format", () => {

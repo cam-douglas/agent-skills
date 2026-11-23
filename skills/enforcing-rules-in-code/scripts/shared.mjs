@@ -7,6 +7,16 @@ import { fileURLToPath } from "node:url";
 export const HOOKS_DIR = realpathSync(dirname(fileURLToPath(import.meta.url)));
 export const ALLOW_MARKER = "agent-policy: allow-secret";
 
+/** True when the module at `url` is the script node was started with. Compares real paths, because the
+ * installer wires hooks through ~/.agents links and node resolves those before running the script. */
+export function isMain(url) {
+  try {
+    return Boolean(process.argv[1]) && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(url));
+  } catch {
+    return false;
+  }
+}
+
 export function git(args, cwd) {
   try {
     return execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();

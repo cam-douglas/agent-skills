@@ -3,10 +3,9 @@
 //   Claude Code: PreToolUse, SessionStart and Stop hooks in settings.json. Cursor: the events in hooks.json.
 // The rules live in rules.mjs and the session hooks in context.mjs; ../references/policy-hook.md lists both.
 import { readFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
 import { CONTEXT_EVENTS, contextHook, logSkillUse } from "./context.mjs";
 import { ALLOW, checkMcp, checkRead, checkShell, checkSubagent, checkWrite, strictest } from "./rules.mjs";
-import { loadConfig } from "./shared.mjs";
+import { isMain, loadConfig } from "./shared.mjs";
 
 const CLAUDE_WRITE_TOOLS = /^(?:Write|Edit|MultiEdit|NotebookEdit)$/;
 const CURSOR_WRITE_TOOLS = /(?:^|[:\s])(?:write|edit|delete|applypatch|move|rename|createfile)(?:$|[:\s])/i;
@@ -112,4 +111,4 @@ function main() {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
+if (isMain(import.meta.url)) main();

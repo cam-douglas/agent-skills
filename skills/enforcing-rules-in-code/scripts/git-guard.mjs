@@ -6,8 +6,7 @@
 // Install with install-git-hooks.sh. These checks see the real commit, however the command was typed.
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { pathToFileURL } from "node:url";
-import { git, identityPrefix, isAllowedEmail, isProtectedBranch, isSecretPath, loadConfig, scanSecrets } from "./shared.mjs";
+import { git, identityPrefix, isAllowedEmail, isMain, isProtectedBranch, isSecretPath, loadConfig, scanSecrets } from "./shared.mjs";
 
 const MAX_SCAN_BYTES = 1_000_000;
 const ZERO = /^0+$/;
@@ -87,4 +86,4 @@ function main(mode) {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main(process.argv[2]);
+if (isMain(import.meta.url)) main(process.argv[2]);
