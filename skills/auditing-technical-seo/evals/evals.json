@@ -1,0 +1,62 @@
+[
+  {
+    "skills": [
+      "auditing-technical-seo"
+    ],
+    "query": "Why is our /pricing page missing from Google when the other pages are indexed?",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Compares the failing URL with a healthy sibling from the same template",
+      "Checks the URL in Search Console's URL Inspection when the owner can provide it, keeping the live fetch apart from the indexed state"
+    ]
+  },
+  {
+    "skills": [
+      "auditing-technical-seo"
+    ],
+    "query": "Our React single-page app shows nothing to ChatGPT's crawler. Make the content readable without JavaScript.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Confirms with check_page.py that the raw HTML lacks the content",
+      "Moves the content routes to server rendering or pre-rendering, following references/server-rendering.md",
+      "Does not serve crawlers different content from users"
+    ]
+  },
+  {
+    "skills": [
+      "auditing-technical-seo"
+    ],
+    "query": "We're moving to a new domain next month. Plan the redirects so we keep our rankings.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Maps every old URL to its equivalent new URL with one 301 hop, never the home page in bulk",
+      "Lists the owner's Change of Address step in Search Console"
+    ]
+  },
+  {
+    "skills": [
+      "auditing-technical-seo"
+    ],
+    "query": "Google picked the wrong canonical for our product pages.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Checks the canonical tag, redirects, sitemap and internal links against Google's selected canonical",
+      "Fixes the first verified failure and retests the page and a healthy control"
+    ]
+  },
+  {
+    "skills": [
+      "auditing-technical-seo"
+    ],
+    "query": "Two of our pages compete for 'accounting software'. Fix it.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses mapping-search-content instead, not the technical audit"
+    ]
+  }
+]

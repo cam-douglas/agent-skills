@@ -1,0 +1,61 @@
+[
+  {
+    "skills": [
+      "validating-search-schema"
+    ],
+    "query": "Add schema markup to our article template.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Generates one JSON-LD @graph per page with a unique absolute @id per node",
+      "Marks up only facts readers can see, with reviewedBy on the WebPage node",
+      "Validates with check_page.py, the Schema Markup Validator and the Rich Results Test, labelling unrun tests pending"
+    ]
+  },
+  {
+    "skills": [
+      "validating-search-schema"
+    ],
+    "query": "Yoast and our theme both output Organization JSON-LD with different names. Fix it.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Resolves the conflict at its source so the page has one graph",
+      "Takes the organisation's name and details from the brand facts"
+    ]
+  },
+  {
+    "skills": [
+      "validating-search-schema"
+    ],
+    "query": "Why aren't our product pages eligible for rich results?",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Checks Google's current required properties for the feature against the page's markup",
+      "Leaves out any price, rating or other fact the page doesn't show"
+    ]
+  },
+  {
+    "skills": [
+      "validating-search-schema"
+    ],
+    "query": "Write the copy for the new service page.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses optimising-answer-passages instead, not the markup skill"
+    ]
+  },
+  {
+    "skills": [
+      "validating-search-schema"
+    ],
+    "query": "Add a collapsible sidebar menu to the admin dashboard.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Does not load an SEO skill; an app UI component is not search markup"
+    ]
+  }
+]

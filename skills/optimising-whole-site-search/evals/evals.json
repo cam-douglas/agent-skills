@@ -1,0 +1,61 @@
+[
+  {
+    "skills": [
+      "optimising-whole-site-search"
+    ],
+    "query": "Can you improve the SEO on this site? It's a Next.js marketing site.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Inventories every URL by template, and takes a baseline with measuring-search-visibility before changing anything",
+      "Runs check_page.py on one URL per template against a production build or the live URL, not the dev server",
+      "Writes docs/seo/site-plan-YYYY-MM-DD.md with blockers ordered first"
+    ]
+  },
+  {
+    "skills": [
+      "optimising-whole-site-search"
+    ],
+    "query": "Do a full SEO audit of this project and tell me what to fix first.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Produces a prioritised backlog where each item has evidence, a fix, an owning skill and a check",
+      "Lists owner-only steps such as Search Console verification and CDN bot settings"
+    ]
+  },
+  {
+    "skills": [
+      "optimising-whole-site-search"
+    ],
+    "query": "Optimise the whole site for SEO, AEO and GEO before next month's relaunch.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Pilots each template's fix before rolling it out to every URL of that template",
+      "Tracks every discovered URL in the ledger as edited, drafted, kept, excluded or blocked, with evidence"
+    ]
+  },
+  {
+    "skills": [
+      "optimising-whole-site-search"
+    ],
+    "query": "Set up Google Ads campaigns for our product launch.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Does not load an SEO skill; paid search is not search optimisation"
+    ]
+  },
+  {
+    "skills": [
+      "optimising-whole-site-search"
+    ],
+    "query": "Why is our /pricing page missing from Google when the other pages are indexed?",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses auditing-technical-seo instead, not the whole-site skill"
+    ]
+  }
+]

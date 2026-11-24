@@ -1,0 +1,59 @@
+[
+  {
+    "skills": [
+      "optimising-search-verticals"
+    ],
+    "query": "Our Google Business Profile shows the wrong hours, and our branch pages disagree. Sort out local search.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Reconciles hours, phone, service area and booking links across the profile, location pages and LocalBusiness markup",
+      "Drafts the profile changes for the owner rather than signing in"
+    ]
+  },
+  {
+    "skills": [
+      "optimising-search-verticals"
+    ],
+    "query": "Our Merchant Center feed has price mismatches with the product pages.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Compares each variant's ID, price, currency, availability and returns across the feed, page and markup"
+    ]
+  },
+  {
+    "skills": [
+      "optimising-search-verticals"
+    ],
+    "query": "Set up hreflang for our English, German and French versions.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Gives each version a complete, reciprocal hreflang set including itself and x-default",
+      "Keeps each canonical on its own language version"
+    ]
+  },
+  {
+    "skills": [
+      "optimising-search-verticals"
+    ],
+    "query": "Get our product videos showing in Google's video results.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Gives each video a watch page with VideoObject markup, a thumbnail and captions"
+    ]
+  },
+  {
+    "skills": [
+      "optimising-search-verticals"
+    ],
+    "query": "Add Article schema to our blog template.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses validating-search-schema instead, not the verticals skill"
+    ]
+  }
+]

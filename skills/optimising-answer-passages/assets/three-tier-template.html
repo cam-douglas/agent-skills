@@ -1,0 +1,204 @@
+<!doctype html>
+<!--
+  Three-tier page template (optimising-answer-passages, with Tier 3 from validating-search-schema). Port the structure into the project's own components
+  and data; don't ship it as a standalone page.
+  - Replace every {{PLACEHOLDER}} with a real fact, or delete the element. Never publish a placeholder.
+  - Tier 2 and Tier 3 must be in the HTML the server sends.
+  - Every fact in Tier 3 must also appear in Tier 1, Tier 2 or the page chrome (byline, breadcrumb, footer).
+    The site's entities (organisation, people) may also carry facts their own about or author page shows.
+  - The main content sits in <main>, and its first 100 words hold the H1, the byline and a self-contained answer.
+  - Swap Article for BlogPosting or TechArticle to fit the page. Optional nodes (LocalBusiness, Service,
+    Product and Review, FAQPage, DefinedTerm, Dataset) are in validating-search-schema/references/structured-data.md.
+  - example-nexus-labs.html is a filled-in version.
+-->
+<html lang="{{LANGUAGE_TAG}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE: primary query first, brand last, about 50-60 characters}}</title>
+  <meta name="description" content="{{DESCRIPTION: the page's answer in one or two sentences, about 120-160 characters}}">
+  <link rel="canonical" href="https://{{DOMAIN}}/{{PAGE_PATH}}/">
+</head>
+<body>
+<nav class="breadcrumb"><a href="/{{SECTION_PATH}}/">{{SECTION}}</a> › {{HEADLINE}}</nav>
+
+<main>
+<article class="three-tier-page">
+
+  <!-- TIER 1: visual UI. Scannable in seconds: headline, byline, lead, summary sentences, direct answers. -->
+  <header class="tier-1">
+    <h1>{{HEADLINE, containing the primary query}}</h1>
+    <p class="byline">By <a href="/people/{{AUTHOR_SLUG}}/">{{AUTHOR_NAME}}</a>, {{AUTHOR_JOB_TITLE}} · Reviewed by <a href="/people/{{REVIEWER_SLUG}}/">{{REVIEWER_NAME}}</a>, {{REVIEWER_CREDENTIAL}}, on <time datetime="{{REVIEW_DATE_ISO}}">{{REVIEW_DATE}}</time> · Updated <time datetime="{{MODIFIED_DATE_ISO}}">{{MODIFIED_DATE}}</time></p>
+    <p class="lead">{{LEAD: the entity's one-sentence definition, word for word from the brand facts, then the direct answer to the primary query with its key number, date or condition. No preamble.}}</p>
+    <p class="summary">
+      <strong>In summary, the core distinction is</strong> that {{CLAIM}}.
+      <strong>The primary takeaway regarding {{TOPIC}} is</strong> that {{CLAIM}}.
+      <strong>Specifically, {{ENTITY}} differs from {{ALTERNATIVE}} because</strong> {{REASON}}.
+      <strong>The quantitative impact of {{CHANGE}} resulted in</strong> {{NUMBER, UNIT AND CONTEXT}}.
+    </p>
+  </header>
+
+  <!-- Answer blocks: one heading and paragraph per fan-out question, in the searcher's words. Each answer names
+       its subject in its first sentence, so it still makes sense when retrieved on its own. -->
+  <section class="answers">
+    <h2>What is {{ENTITY}}?</h2>
+    <p>{{ANSWER: about 50 words. The first sentence names {{ENTITY}} and answers on its own.}}</p>
+    <h2>How does {{ENTITY}} work?</h2>
+    <p>{{ANSWER: about 50 words, then an ordered list if it's a process.}}</p>
+    <h2>How does {{ENTITY}} compare with {{ALTERNATIVE}}?</h2>
+    <p>{{ANSWER: about 50 words: which suits whom, and why. The table below gives the values.}}</p>
+    <table>
+      <caption>{{ENTITY}} compared with {{ALTERNATIVE}}</caption>
+      <thead><tr><th scope="col">Criterion</th><th scope="col">{{ENTITY}}</th><th scope="col">{{ALTERNATIVE}}</th></tr></thead>
+      <tbody><tr><td>{{CRITERION, with its unit}}</td><td>{{VALUE}}</td><td>{{VALUE}}</td></tr></tbody>
+    </table>
+    <h2>Who is {{ENTITY}} best for?</h2>
+    <p>{{FIT: the audience and use cases it suits, and when it isn't the right choice.}}</p>
+    <h2>How much does {{ENTITY}} cost?</h2>
+    <p>{{ANSWER: the price, what it includes and the date it applies from, then how to buy or book.}}</p>
+  </section>
+
+  <!-- TIER 2: semantic overlay. Depth on request for people, in the source HTML for crawlers.
+       Never fetch this content when the accordion opens. Fill it from the insight register. -->
+  <details class="tier-2">
+    <summary>{{WHAT_OPENING_REVEALS, e.g. Examine field validation studies, testing methodology and edge cases}}</summary>
+    <section class="experience">
+      <h3>{{Direct observation and measurements}}</h3>
+      <p><strong>Our hands-on testing found</strong> {{RESULT}}. <strong>Based on our internal data logs gathered across</strong> {{N UNITS}}, {{FINDING}}. <strong>Through our direct case study of</strong> {{SUBJECT}}, we verified that {{FINDING}}.</p>
+    </section>
+    <section class="expertise">
+      <h3>{{Core principles and edge cases}}</h3>
+      <p><strong>The underlying mechanism relies on</strong> {{MECHANISM}}. <strong>We cross-referenced these methodologies with</strong> {{NAMED STANDARD OR STUDY}}. <strong>The technical edge cases include</strong> {{CASES}}.</p>
+    </section>
+    <section class="accountability">
+      <h3>{{Accountability and compliance}}</h3>
+      <p><strong>Subject matter expertise contributed by</strong> {{AUTHOR_NAME}}, {{AUTHOR_JOB_TITLE}}. <strong>Reviewed for accuracy by {{REVIEWER_NAME}}, {{REVIEWER_CREDENTIAL}}, on {{REVIEW_DATE}}.</strong> <strong>Our conflict of interest disclosure confirms</strong> {{FUNDING AND AFFILIATIONS, OR NONE}}.</p>
+    </section>
+    <!-- Only for a business that serves a place. -->
+    <section class="local-footprint">
+      <h3>{{Where we operate}}</h3>
+      <p><strong>Our {{SERVICES}} operate within</strong> {{REGION}}. <strong>Our {{FACILITY}} at {{STREET_ADDRESS}}, {{LOCALITY}} is configured with</strong> {{CAPABILITIES}}.</p>
+    </section>
+  </details>
+
+  <!-- Change log, on core pages (maintaining-content-freshness): newest first, each date matching the JSON-LD. -->
+  <details class="change-log">
+    <summary>What changed</summary>
+    <ul>
+      <li><time datetime="{{MODIFIED_DATE_ISO}}">{{MODIFIED_DATE}}</time>: {{WHAT CHANGED, IN ONE LINE}}</li>
+      <li><time datetime="{{PUBLISHED_DATE_ISO}}">{{PUBLISHED_DATE}}</time>: first published.</li>
+    </ul>
+  </details>
+
+  <!-- Contextual links from the topic map (mapping-search-content): the pillar and two or more siblings. -->
+  <section class="related">
+    <h2>Related {{TOPIC}} guides</h2>
+    <ul>
+      <li><a href="/{{PILLAR_PATH}}/">{{PILLAR_TITLE}}</a></li>
+      <li><a href="/{{SIBLING_PATH}}/">{{SIBLING_TITLE}}</a></li>
+      <li><a href="/{{SIBLING_PATH}}/">{{SIBLING_TITLE}}</a></li>
+    </ul>
+  </section>
+</article>
+</main>
+
+<footer class="site-footer">
+  <p>{{ORG_ONE_SENTENCE_DESCRIPTION, word for word from the brand facts}}</p>
+  <p>{{ORG_NAME}} · {{ORG_IDENTIFIER, e.g. a business registration number}} · {{CERTIFICATION}} · {{STREET_ADDRESS}}, {{LOCALITY}} · {{PHONE}}</p>
+  <nav><a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/editorial-policy/">Editorial policy</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></nav>
+</footer>
+
+<!-- TIER 3: JSON-LD graph. Generated from the brand-facts file plus this page's fields. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://{{DOMAIN}}/#organization",
+      "name": "{{ORG_NAME}}",
+      "url": "https://{{DOMAIN}}/",
+      "logo": {"@type": "ImageObject", "url": "https://{{DOMAIN}}/{{LOGO_PATH, at least 112x112 pixels}}"},
+      "description": "{{ORG_ONE_SENTENCE_DESCRIPTION}}",
+      "foundingDate": "{{YYYY-MM-DD}}",
+      "taxID": "{{ORG_IDENTIFIER}}",
+      "hasCertification": {"@type": "Certification", "name": "{{CERTIFICATION}}", "issuedBy": {"@type": "Organization", "name": "{{CERTIFYING_BODY}}"}},
+      "address": {"@type": "PostalAddress", "streetAddress": "{{STREET_ADDRESS}}", "addressLocality": "{{LOCALITY}}", "addressRegion": "{{REGION_CODE}}", "postalCode": "{{POSTCODE}}", "addressCountry": "{{COUNTRY_CODE}}"},
+      "telephone": "{{PHONE}}",
+      "publishingPrinciples": "https://{{DOMAIN}}/editorial-policy/",
+      "sameAs": ["{{EXACT_PROFILE_URL}}", "{{EXACT_PROFILE_URL}}"],
+      "knowsAbout": ["{{TOPIC}}", "{{TOPIC}}"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://{{DOMAIN}}/#website",
+      "url": "https://{{DOMAIN}}/",
+      "name": "{{SITE_NAME}}",
+      "publisher": {"@id": "https://{{DOMAIN}}/#organization"},
+      "inLanguage": "{{LANGUAGE_TAG}}"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://{{DOMAIN}}/{{PAGE_PATH}}/#webpage",
+      "url": "https://{{DOMAIN}}/{{PAGE_PATH}}/",
+      "name": "{{HEADLINE}}",
+      "isPartOf": {"@id": "https://{{DOMAIN}}/#website"},
+      "breadcrumb": {"@id": "https://{{DOMAIN}}/{{PAGE_PATH}}/#breadcrumb"},
+      "reviewedBy": {"@id": "https://{{DOMAIN}}/people/{{REVIEWER_SLUG}}/#person"},
+      "lastReviewed": "{{REVIEW_DATE_ISO}}",
+      "inLanguage": "{{LANGUAGE_TAG}}"
+    },
+    {
+      "@type": "Article",
+      "@id": "https://{{DOMAIN}}/{{PAGE_PATH}}/#article",
+      "mainEntityOfPage": {"@id": "https://{{DOMAIN}}/{{PAGE_PATH}}/#webpage"},
+      "headline": "{{HEADLINE}}",
+      "description": "{{DESCRIPTION}}",
+      "image": ["https://{{DOMAIN}}/{{IMAGE_16X9}}", "https://{{DOMAIN}}/{{IMAGE_4X3}}", "https://{{DOMAIN}}/{{IMAGE_1X1}}"],
+      "datePublished": "{{PUBLISHED, ISO 8601 WITH TIME ZONE}}",
+      "dateModified": "{{MODIFIED, ISO 8601 WITH TIME ZONE}}",
+      "inLanguage": "{{LANGUAGE_TAG}}",
+      "author": {"@id": "https://{{DOMAIN}}/people/{{AUTHOR_SLUG}}/#person"},
+      "publisher": {"@id": "https://{{DOMAIN}}/#organization"},
+      "abstract": "{{THE TIER 1 SUMMARY SENTENCES}}",
+      "about": [{"@type": "Thing", "name": "{{MAIN_TOPIC}}", "sameAs": "{{EXACT_WIKIDATA_OR_WIKIPEDIA_URL}}"}],
+      "mentions": [{"@type": "Thing", "name": "{{OTHER_ENTITY_ON_THE_PAGE}}", "sameAs": "{{EXACT_WIKIDATA_OR_WIKIPEDIA_URL}}"}],
+      "citation": [{"@type": "CreativeWork", "name": "{{SOURCE_TITLE}}", "url": "{{SOURCE_URL}}"}]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://{{DOMAIN}}/people/{{AUTHOR_SLUG}}/#person",
+      "name": "{{AUTHOR_NAME}}",
+      "url": "https://{{DOMAIN}}/people/{{AUTHOR_SLUG}}/",
+      "jobTitle": "{{AUTHOR_JOB_TITLE}}",
+      "worksFor": {"@id": "https://{{DOMAIN}}/#organization"},
+      "knowsAbout": ["{{TOPIC}}"],
+      "sameAs": ["{{EXACT_PROFILE_URL}}"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://{{DOMAIN}}/people/{{REVIEWER_SLUG}}/#person",
+      "name": "{{REVIEWER_NAME}}",
+      "url": "https://{{DOMAIN}}/people/{{REVIEWER_SLUG}}/",
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "name": "{{REVIEWER_CREDENTIAL}}",
+        "credentialCategory": "{{degree, licence or certification}}",
+        "recognizedBy": {"@type": "Organization", "name": "{{ISSUING_BODY}}"},
+        "url": "{{THE PUBLIC REGISTER ENTRY THAT VERIFIES IT}}"
+      },
+      "sameAs": ["{{EXACT_PROFILE_URL}}"]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://{{DOMAIN}}/{{PAGE_PATH}}/#breadcrumb",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "{{SECTION}}", "item": "https://{{DOMAIN}}/{{SECTION_PATH}}/"},
+        {"@type": "ListItem", "position": 2, "name": "{{HEADLINE}}"}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

@@ -20,6 +20,7 @@ Keep one canonical library and link every client to it. Instructions live in tha
 ```text
 ~/.agents/                   ← links into the pack's git source
 ├── AGENTS.md                ← tier 0: global rules and the skill index (≤60 lines)
+├── SKILLS.md                ← the catalog of every skill, generated; read on demand, never always-on
 ├── skills/<gerund-name>/    ← flat; the folder name equals the frontmatter name. Stack skills aren't linked here
 │   └── SKILL.md, references/, assets/, scripts/, evals/
 └── memory/                  ← machine memory (tier 3): MEMORY.md, LESSONS.md, PROJECTS.md,
@@ -45,10 +46,10 @@ Keep one canonical library and link every client to it. Instructions live in tha
    - `python3 scripts/install.py` shows every change without making it.
    - `--apply` makes the changes, and `--uninstall` reverses them.
 
-   The installer links `AGENTS.md` and each global skill into `~/.agents/`. It then links them into each client it finds: skills, role subagents, global instruction files, and the policy and session hooks. It also creates machine memory, backs up every file it replaces, and leaves alone any skills it doesn't own. Once the pack is a git repo, it adds a pre-commit hook to the pack that runs `check-all.sh`, so a broken skill can't be committed.
+   The installer links `AGENTS.md`, `SKILLS.md` and each global skill into `~/.agents/`. It then links them into each client it finds: skills, role subagents, global instruction files, and the policy and session hooks. It also creates machine memory, backs up every file it replaces, and leaves alone any skills it doesn't own. Once the pack is a git repo, it adds a pre-commit hook to the pack that runs `check-all.sh`, so a broken skill can't be committed.
 
    Afterwards, confirm that each client lists every skill exactly once. If the pack lives in a synced folder (iCloud, Dropbox, OneDrive), keep it downloaded, or the hooks can stall waiting for a file.
-4. **Update the AGENTS.md index** (`writing-agents-md`).
+4. **Update the indexes.** Update the AGENTS.md index (`writing-agents-md`), then regenerate the catalog with `python3 scripts/skills_catalog.py <pack-root>`. It builds `SKILLS.md` from every skill's frontmatter and files, so never edit that file by hand. `check-all.sh` fails while the catalog is out of date.
 5. **Check the budget,** and restructure routing if needed (see *Routing as the library grows*).
 6. **Run every check:** `scripts/check-all.sh` in `validating-skill-format`.
 7. **Propose the result** through `gating-context-changes`, because it changes live configuration.

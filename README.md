@@ -2,7 +2,7 @@
 
 A portable context pack for AI coding agents. It has four parts:
 - one short instruction file that every agent loads
-- 31 skills that load only when a task needs them
+- 34 skills that load only when a task needs them
 - hooks that enforce the rules that must never be broken
 - per-project state and memory, so work carries over between sessions
 
@@ -49,7 +49,8 @@ This README is for people. Agents get their instructions from `AGENTS.md` and th
 agent-skills/
 ├── AGENTS.md     the global contract every agent loads on every request (under 60 lines)
 ├── README.md     this file
-└── skills/       31 skills, each with its own references, assets, scripts and evals
+├── SKILLS.md     the catalog of every skill, generated from the skills and read on demand
+└── skills/       34 skills, each with its own references, assets, scripts and evals
 ```
 
 Everything else lives inside the skill that owns it:
@@ -81,7 +82,7 @@ Agents get worse as their context fills up, so the pack loads as little as possi
 ### Three kinds of skill
 
 - **Global (18):** the agent picks one from the skill list whenever a task matches. The pack keeps this number at about 20 or fewer, because routing accuracy falls as the list grows.
-- **Stack (9):** `deploying-to-vercel` and `migrating-supabase-schema` for those platforms, plus seven SEO skills for any website repo: `auditing-site-seo`, `mapping-topic-clusters`, `writing-answer-first-content`, `building-three-tier-pages`, `establishing-eeat-signals`, `maintaining-content-freshness` and `earning-brand-mentions`. Between them they cover ten capabilities for AI search, each owned by one skill; `auditing-site-seo/references/search-landscape.md` maps them. Stack skills are linked only into the repos that use them, so other projects don't pay for their descriptions.
+- **Stack (12):** `deploying-to-vercel` and `migrating-supabase-schema` for those platforms, plus ten search skills for any website repo. `optimising-whole-site-search` coordinates a whole-site rollout and routes the work to the other nine: `auditing-technical-seo`, `mapping-search-content`, `optimising-answer-passages`, `validating-search-schema`, `building-search-authority`, `improving-ai-citations`, `optimising-search-verticals`, `measuring-search-visibility` and `maintaining-content-freshness`. Together they cover ten capabilities for AI search, mapped in `optimising-whole-site-search/references/search-landscape.md`. Stack skills are linked only into the repos that use them, so other projects don't pay for their descriptions.
 - **User-started (4):** `/launch-pipeline`, `/setting-up-a-project`, `/auditing-context-files` and `/maintaining-a-skill-library`. They're hidden from the model's list, and only you start them.
 
 ### Rules that must hold are enforced in code
@@ -113,51 +114,13 @@ A rule written in prose can be missed. So `AGENTS.md` states each critical rule 
 
 ## The skills
 
-**Delivery**
+[`SKILLS.md`](SKILLS.md) lists every skill: what it does, when to use it and when not to, how to start it, its files, and the skills it works with. It's generated from the skills themselves, and `check-all.sh` fails if it falls behind, so it's always current. Agents read it on demand; nothing loads it on every request.
 
-| Skill | Use it for |
-|---|---|
-| `shaping-product-strategy` | Turning a raw product idea into an evidence-based blueprint before any code |
-| `planning-phased-work` | Multi-phase projects, one verified phase at a time, ending with a checklist of the steps only you can do |
-| `running-role-pipeline` | Sign-off from specialist roles (product, design, engineering, security, growth, project lead) |
-| `delegating-to-subagents` | Splitting work into bounded tasks for subagents, and checking what they return |
-| `committing-safely` | Any commit, merge, rebase, tag or push, under the agent identity and without secrets |
-| `recording-memory` | Resuming work and recording state, blockers, decisions, runbooks and parallel tasks |
-| `deploying-to-vercel` *(stack)* | Vercel deploys, linking, env pulls and failed builds |
-| `migrating-supabase-schema` *(stack)* | Supabase migrations, and keeping local and remote migration history in sync |
-| `auditing-site-seo` *(stack)* | Auditing a website for search and AI-answer visibility (SEO, GEO, AEO, AI Overviews), using a page checker, fixing client-side rendering, and writing a prioritised fix plan |
-| `mapping-topic-clusters` *(stack)* | Planning a site's pages: pillar and cluster pages, query fan-out by intent, a glossary, real location pages and internal links |
-| `writing-answer-first-content` *(stack)* | Page copy that snippets, voice assistants and AI answers can extract: a self-contained answer in the first 100 words, answers of about 50 words, tables for complex data, and first-party facts |
-| `building-three-tier-pages` *(stack)* | Three-tier pages: a visible summary, depth in `<details>` accordions in the server HTML, and a JSON-LD graph that mirrors the page |
-| `establishing-eeat-signals` *(stack)* | Entity and E-E-A-T signals: one brand-facts file for the brand, offerings and audiences, verifiable credentials, local identifiers, an insight register and trust pages |
-| `maintaining-content-freshness` *(stack)* | Honest, automatic dates: one date source for visible dates, JSON-LD and sitemaps, change logs, IndexNow and a stale-page report |
-| `earning-brand-mentions` *(stack)* | Earned, disclosed mentions on Reddit, YouTube, niche publications and review sites, aligned profiles, and AI citation tracking |
-
-**Context files** (instructions, skills and hooks themselves)
-
-| Skill | Use it for |
-|---|---|
-| `placing-context-by-tier` | Deciding where a rule or fact should live, and what it costs in tokens |
-| `writing-agents-md` | Writing or trimming AGENTS.md, CLAUDE.md, GEMINI.md and nested files |
-| `linking-context-files` | Splitting long files, adding references, keeping one home per fact |
-| `enforcing-rules-in-code` | Turning a rule into a hook; it also holds the pack's own hooks |
-| `creating-a-skill` | Building a new skill, evals first |
-| `writing-skill-descriptions` | Descriptions that make a skill load when it should, and stay quiet when it shouldn't |
-| `writing-skill-instructions` | Writing a skill's body: short steps, checks, examples and scripts |
-| `validating-skill-format` | Spec and client checks, plus the pack's full test run |
-| `evaluating-skills` | Routing and behaviour evals |
-| `gating-context-changes` | The propose, verify, approve and apply gate |
-| `improving-skills-from-failures` | Turning a lesson or failure into a small, evidence-backed fix |
-| `vetting-third-party-skills` | Checking a skill from outside the pack before installing it |
-
-**User-started.** In Claude Code, type the name as a slash command. In other clients, ask for the skill by name.
-
-| Skill | What it does |
-|---|---|
-| `/setting-up-a-project` | Bootstraps a repo for agents, or migrates one that carries an older agent setup |
-| `/launch-pipeline` | Runs the full product lifecycle, from intake to closure |
-| `/auditing-context-files` | Audits every context file and proposes ranked changes, without editing anything |
-| `/maintaining-a-skill-library` | Installs, restructures and prunes the library, and reviews lessons |
+The skills fall into four groups:
+- **Delivery:** product strategy, phased planning, role sign-off, subagents, safe commits, and state and memory.
+- **Context files:** where context belongs, AGENTS.md files, links between files, hooks, and creating, describing, writing, validating, evaluating, gating and improving skills.
+- **Stack:** Vercel, Supabase and the ten website search skills, linked only into the repos that use them.
+- **User-started:** `/setting-up-a-project`, `/launch-pipeline`, `/auditing-context-files` and `/maintaining-a-skill-library`. In Claude Code, type the name as a slash command. In other clients, ask for the skill by name.
 
 ## Installing
 
@@ -228,7 +191,7 @@ It creates only what's missing, and it never overwrites a file:
 - a `docs/README.md` index
 - `.gitignore` entries for secret files
 - the git hooks
-- links to any stack skills the repo uses. These point at this machine's pack, so they're kept out of commits. The SEO skills are linked into any repo that looks like a website, such as one with a framework config, an `index.html` or a `robots.txt`. If a website repo isn't detected, add an item that matches it to the skills' `detect` lists, then run the script again.
+- links to any stack skills the repo uses. These point at this machine's pack, so they're kept out of commits. The search skills are linked into any repo that looks like a website, such as one with a framework config, an `index.html` or a `robots.txt`. If a website repo isn't detected, add an item that matches it to the skills' `detect` lists, then run the script again.
 - `.cursorignore`, if you pass `--cursor`
 
 Two choices are yours:
@@ -270,6 +233,7 @@ cut -f2 ~/.agents/memory/skill-usage.tsv | sort | uniq -c | sort -rn
     detect: vercel.json .vercel package.json:@vercel/
   ```
   Each `detect` item is a path in the repo, or `<file>:<text>`, meaning that file contains that text.
+- **Regenerate the catalog** after adding, changing or removing a skill: `python3 skills/maintaining-a-skill-library/scripts/skills_catalog.py .`. Never edit `SKILLS.md` by hand. `check-all.sh` fails while it's out of date, so a stale catalog can't be committed.
 - **Routing evals** check that each request loads the right skill.
   1. Build the prompt:
      ```bash

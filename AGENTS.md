@@ -20,7 +20,7 @@ This is the global contract for every coding agent on this machine, loaded on ev
 - When the user corrects something a skill or this file should have covered, or a skill or hook misfires, add a lesson to `~/.agents/memory/LESSONS.md` (its header gives the format), then carry on with the task.
 
 ## Skills
-Explore the task first, then load the one skill that matches it. Skills are in `skills/<name>/SKILL.md` next to this file, and an agent without skill support can read that path directly.
+Explore the task first, then load the one skill that matches it. Skills are in `skills/<name>/SKILL.md` next to this file, and `SKILLS.md` there lists every skill, stack skills included, with when to use each and when not to. An agent without skill support starts there.
 
 | Delivery: when the task involves | Load |
 |---|---|

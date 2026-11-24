@@ -107,6 +107,8 @@ def pack_skills(global_only=True):
 def pack_links():
     """(installed path, pack path) for everything ~/.agents/ links to."""
     links = [(AGENTS / "AGENTS.md", PACK / "AGENTS.md")]
+    if (PACK / "SKILLS.md").is_file():  # the generated catalog that AGENTS.md points to
+        links.append((AGENTS / "SKILLS.md", PACK / "SKILLS.md"))
     links += [(AGENTS / "skills" / s.name, s) for s in pack_skills()]
     return links
 

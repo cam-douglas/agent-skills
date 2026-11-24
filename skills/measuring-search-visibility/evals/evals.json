@@ -1,0 +1,49 @@
+[
+  {
+    "skills": [
+      "measuring-search-visibility"
+    ],
+    "query": "Set a baseline for our search traffic and AI citations before the relaunch.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Defines the URL cohort, market, conversion and release date",
+      "Records raw counts with their source, dates and denominator"
+    ]
+  },
+  {
+    "skills": [
+      "measuring-search-visibility"
+    ],
+    "query": "Did last month's release improve our organic clicks? Give me a report.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Compares equal, weekday-matched windows that start after the recrawl",
+      "Calls a before-and-after difference an association unless a controlled comparison shows impact"
+    ]
+  },
+  {
+    "skills": [
+      "measuring-search-visibility"
+    ],
+    "query": "What share of AI answers for our target questions link to our site?",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Runs a fixed question panel in the same engines, modes and locales",
+      "Calculates owned-link exposure over all completed checks, including no-feature results, with timeouts listed separately"
+    ]
+  },
+  {
+    "skills": [
+      "measuring-search-visibility"
+    ],
+    "query": "ChatGPT says our plan costs $50 a month, but it's $40. Fix it.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses improving-ai-citations instead, not the measurement skill"
+    ]
+  }
+]

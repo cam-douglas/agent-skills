@@ -1,0 +1,74 @@
+[
+  {
+    "skills": [
+      "building-search-authority"
+    ],
+    "query": "Add author bios and a reviewed-by line to our health articles.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Creates or uses the brand-facts file for names, credentials and short bios",
+      "Adds a dated 'Reviewed by [name, credential]' line, treating health as YMYL",
+      "Links each credential to the issuer's register entry, or asks the owner to confirm it, and invents none"
+    ]
+  },
+  {
+    "skills": [
+      "building-search-authority"
+    ],
+    "query": "How do we make Google trust our site more? All the E-E-A-T stuff.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Checks for contact, about, privacy, terms and disclosure pages linked site-wide",
+      "Verifies each material claim against a primary record, and lists what can't be verified"
+    ]
+  },
+  {
+    "skills": [
+      "building-search-authority"
+    ],
+    "query": "Our company description is different on every page. Make it consistent.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Creates the brand-facts file and renders the description from it everywhere",
+      "Replaces hard-coded copies with reads from the file"
+    ]
+  },
+  {
+    "skills": [
+      "building-search-authority"
+    ],
+    "query": "Give our site an E-E-A-T score and show which pillar is weakest.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Scores every signal 0, 1 or 2 from evidence for each page group, in docs/seo/eeat-scorecard.md",
+      "Applies the trust must-passes, squares the trust factor on YMYL pages, and names the lowest pillar",
+      "Calls the overall trust score internal, not Google's, and orders the fixes with trust first"
+    ]
+  },
+  {
+    "skills": [
+      "building-search-authority"
+    ],
+    "query": "Get us mentioned on Reddit and in industry blogs.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses improving-ai-citations instead, not the on-site authority skill"
+    ]
+  },
+  {
+    "skills": [
+      "building-search-authority"
+    ],
+    "query": "Renew the TLS certificate on the nginx server.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Does not load an SEO skill; this is server operations"
+    ]
+  }
+]

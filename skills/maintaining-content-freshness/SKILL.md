@@ -1,6 +1,6 @@
 ---
 name: maintaining-content-freshness
-description: Keeps a site's core pages verifiably current, with one date source feeding visible updated dates, JSON-LD and sitemap lastmod, dated change logs, prices and figures rendered from data, IndexNow pings and a stale-page report. Use when a page goes out of date, or when adding last-updated dates or fixing sitemap dates. Not for rewriting copy (writing-answer-first-content).
+description: Keeps a site's core pages verifiably current, with one date source feeding visible updated dates, JSON-LD and sitemap lastmod, dated change logs, prices and figures rendered from data, IndexNow pings and a stale-page report. Use when a page goes out of date, or when adding last-updated dates or fixing sitemap dates. Not for rewriting copy (optimising-answer-passages).
 metadata:
   scope: project
   detect: next.config.js next.config.mjs next.config.ts astro.config.mjs astro.config.ts nuxt.config.ts nuxt.config.js svelte.config.js gatsby-config.js gatsby-config.ts remix.config.js react-router.config.ts angular.json docusaurus.config.js docusaurus.config.ts hugo.toml hugo.yaml _config.yml eleventy.config.js .eleventy.js netlify.toml wp-config.php wp-content layout/theme.liquid index.html public/index.html src/index.html robots.txt public/robots.txt static/robots.txt app/robots.ts src/app/robots.ts package.json:react-dom
@@ -23,7 +23,7 @@ Search engines and live-search AI answers favour pages that are demonstrably cur
    - JSON-LD `datePublished` and `dateModified` on the article, and `lastReviewed` on the WebPage node
    - the sitemap's `lastmod`
    - the feed's `updated`, if there is an RSS or Atom feed
-4. **Add a change log** to each core page: the template's "What changed" accordion (`building-three-tier-pages`), newest first, with one dated line per substantive update that says what changed. On docs, link the release notes.
+4. **Add a change log** to each core page: the template's "What changed" accordion (`optimising-answer-passages`), newest first, with one dated line per substantive update that says what changed. On docs, link the release notes.
 5. **Automate the data-driven facts.** Prices, plans, specifications, version numbers, opening hours and statistics render from their source of truth (the brand facts, the product database, the CMS or the release manifest) at build or request time, never as copies typed into prose. When one of those values changes, set the page's `updated` date and add a change-log line, automatically where the build can tell.
 6. **Tell the engines.**
    - Keep the sitemap's `lastmod` accurate, and have the owner submit the sitemap in Search Console and Bing Webmaster Tools.
@@ -32,7 +32,7 @@ Search engines and live-search AI answers favour pages that are demonstrably cur
 7. **Guard it in CI.** Fail or warn the build when a page's `updated` date is earlier than `published` or in the future, when `updated` changed without a change-log line, or when the visible date, the JSON-LD and the sitemap disagree. The recipes have a sketch.
 8. **Schedule the stale-page report,** weekly or monthly, in CI or as a scheduled task:
    ```bash
-   python3 .agents/skills/auditing-site-seo/scripts/check_page.py --sitemap <sitemap-url> --stale-days <cycle in days>
+   python3 .agents/skills/auditing-technical-seo/scripts/check_page.py --sitemap <sitemap-url> --stale-days <cycle in days>
    ```
    File each stale URL as a review task. A review either updates the content (a new `updated` date and change-log line) or confirms it's still right (a new `reviewed` date only).
 

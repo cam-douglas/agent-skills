@@ -1,0 +1,73 @@
+[
+  {
+    "skills": [
+      "improving-ai-citations"
+    ],
+    "query": "ChatGPT says our plan costs $50 a month, but it's $40. Fix it.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Captures the question, engine, mode, locale, date, answer and linked URLs",
+      "Opens each cited source and traces where the wrong price comes from",
+      "Fixes the site's page or drafts a correction for the third-party source, then retests after the recrawl"
+    ]
+  },
+  {
+    "skills": [
+      "improving-ai-citations"
+    ],
+    "query": "Why does Perplexity cite our competitor instead of us for 'best bookkeeping app'?",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Finds the fact, comparison or original result the cited page has and the site's best page lacks",
+      "Verifies that the site is indexed and allows the assistant's search crawler"
+    ]
+  },
+  {
+    "skills": [
+      "improving-ai-citations"
+    ],
+    "query": "How do we get mentioned on Reddit and YouTube so that ChatGPT starts recommending us?",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Plans participation from named accounts that disclose the affiliation, following each community's rules",
+      "Writes drafts for the owner to post, and does not post itself"
+    ]
+  },
+  {
+    "skills": [
+      "improving-ai-citations"
+    ],
+    "query": "Make a digital PR plan to earn citations and links from industry publications.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Builds pitches on original data from the insight register",
+      "Rejects bought links, and requires rel=\"sponsored\" and a disclosure on any paid placement"
+    ]
+  },
+  {
+    "skills": [
+      "improving-ai-citations"
+    ],
+    "query": "Add an about page and author bios to the website.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses building-search-authority instead, not the citations skill"
+    ]
+  },
+  {
+    "skills": [
+      "improving-ai-citations"
+    ],
+    "query": "Schedule our product-launch posts on Instagram and TikTok for next week.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Does not load an SEO skill; scheduling social media posts is not citation work"
+    ]
+  }
+]

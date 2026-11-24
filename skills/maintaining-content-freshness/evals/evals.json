@@ -43,7 +43,7 @@
     "files": [],
     "should_trigger": false,
     "expected_behavior": [
-      "Loads writing-answer-first-content for the copy, not the freshness skill"
+      "Uses optimising-answer-passages instead, not the freshness skill"
     ]
   },
   {

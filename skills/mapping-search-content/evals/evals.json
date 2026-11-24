@@ -1,0 +1,73 @@
+[
+  {
+    "skills": [
+      "mapping-search-content"
+    ],
+    "query": "Plan the content for our bookkeeping site: which pages we need, the topic clusters and how they link together.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Writes docs/seo/topic-map.md from assets/topic-map.md",
+      "Plans one pillar page per core offering, with cluster pages that link back to it and to two or more siblings",
+      "Assigns every question to exactly one page"
+    ]
+  },
+  {
+    "skills": [
+      "mapping-search-content"
+    ],
+    "query": "What questions should our site answer so Google's AI Mode and ChatGPT pick us up? Map them out.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Fans out each core topic by intent: how it works, comparison, transactional and follow-up",
+      "Marks each question as observed, with its source, or predicted, and invents no search volumes"
+    ]
+  },
+  {
+    "skills": [
+      "mapping-search-content"
+    ],
+    "query": "We serve six cities. How should we structure location pages without them becoming doorway pages?",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Plans location pages only where the business really operates, each with facts unique to that place",
+      "Links each location page to the services offered there, and back"
+    ]
+  },
+  {
+    "skills": [
+      "mapping-search-content"
+    ],
+    "query": "Two of our pages compete for 'accounting software'. Fix it.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Chooses one best landing page for the intent, keeps the useful content and links, and 301s the other URL",
+      "Returns the query group, the URL, the decision and the exact fields changed"
+    ]
+  },
+  {
+    "skills": [
+      "mapping-search-content"
+    ],
+    "query": "Write the 'what is bookkeeping' page for our site.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses optimising-answer-passages instead, not the mapping skill"
+    ]
+  },
+  {
+    "skills": [
+      "mapping-search-content"
+    ],
+    "query": "Why are half of our pages not indexed by Google?",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses auditing-technical-seo instead, not the mapping skill"
+    ]
+  }
+]
