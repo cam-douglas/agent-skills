@@ -7,8 +7,9 @@
 
 The pack stays where it is, under git; ~/.agents/ and each client link back to it, so an edit to the pack
 takes effect everywhere at once. Skills and files the pack doesn't own are never touched, and machine
-memory (~/.agents/memory) is never removed. Project-scoped skills (metadata scope: project) are never
-linked globally; setting-up-a-project links them into the repos that use them.
+memory (~/.agents/memory) is never removed. Project-scoped skills (metadata scope: project) are linked
+globally only when ~/.agents/global-skills.txt names them; setting-up-a-project links the rest into the
+repos that use them.
 """
 import json
 import os
@@ -24,6 +25,7 @@ HOME = Path.home()
 AGENTS = HOME / ".agents"
 HOOKS = AGENTS / "skills" / "enforcing-rules-in-code" / "scripts"
 ROLES = PACK / "skills" / "running-role-pipeline" / "references"
+PROMOTED = AGENTS / "global-skills.txt"  # this machine's stack skills to link globally, one name per line
 PACK_CHECK = "sh skills/validating-skill-format/scripts/check-all.sh"
 IMPORT_LINE = "@~/.agents/AGENTS.md\n"
 STAMP = time.strftime("%Y%m%d-%H%M%S")
@@ -99,9 +101,18 @@ def project_scoped(skill):
     return re.search(r"^\s+scope:\s*['\"]?project['\"]?\s*$", front, re.M) is not None
 
 
+def promoted():
+    """Stack skills this machine wants in every project: names in ~/.agents/global-skills.txt (# comments)."""
+    if not PROMOTED.is_file():
+        return set()
+    return {line.split("#", 1)[0].strip() for line in PROMOTED.read_text(encoding="utf-8").splitlines()} - {""}
+
+
 def pack_skills(global_only=True):
     skills = [s for s in sorted((PACK / "skills").iterdir()) if (s / "SKILL.md").is_file()]
-    return [s for s in skills if not project_scoped(s)] if global_only else [s for s in skills if project_scoped(s)]
+    extra = promoted()
+    everywhere = [s for s in skills if not project_scoped(s) or s.name in extra]
+    return everywhere if global_only else [s for s in skills if s not in everywhere]
 
 
 def pack_links():

@@ -40,7 +40,7 @@ Keep one canonical library and link every client to it. Instructions live in tha
 1. **Inventory.** List every skill in every client's location, and every always-on file. `validating-skill-format` lists those locations in its client reference.
 2. **Choose a scope for each skill.**
    - **Global:** useful in any repo. Its description costs tokens in every session of every project.
-   - **Stack:** tied to a platform only some repos use, such as a hosting provider, database or email service. Keep it in the pack with `metadata` `scope: project` and `detect:`, a space-separated list where each item is a repo path or `<file>:<text>` (that file contains that text). The installer skips it, and `/setting-up-a-project` links it into each repo where an item matches.
+   - **Stack:** tied to a platform only some repos use, such as a hosting provider, database or email service. Keep it in the pack with `metadata` `scope: project` and `detect:`, a space-separated list where each item is a repo path or `<file>:<text>` (that file contains that text). The installer skips it, and `/setting-up-a-project` links it into each repo where an item matches. To make one global on a single machine instead, put its name on a line of `~/.agents/global-skills.txt`.
    - **Project** (`.agents/skills/`): specific to one repo.
 3. **Install with the bundled installer.**
    - `python3 scripts/install.py` shows every change without making it.

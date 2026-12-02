@@ -21,7 +21,7 @@ Where the repo already has an equivalent, such as a `documentation/` folder, an 
 | `.gitignore` entries | Secret files: `.env*` (except `.env.example`), keys, credential JSON |
 | `.cursorignore`, only with `--cursor` | [assets/cursorignore](assets/cursorignore) |
 | The git hooks | `enforcing-rules-in-code`'s `install-git-hooks.sh` |
-| `.agents/skills/<name>` links | Each stack skill in the pack (`metadata` `scope: project`) whose `detect` paths match the repo, plus a `.claude/skills` link so Claude Code sees them. The links point at this machine's pack, so they're listed in `.git/info/exclude` rather than committed |
+| `.agents/skills/<name>` links | Each stack skill in the pack (`metadata` `scope: project`) whose `detect` paths match the repo, unless this machine already has it globally, plus a `.claude/skills` link so Claude Code sees them. The links point at this machine's pack, so they're listed in `.git/info/exclude` rather than committed |
 
 ## Procedure
 

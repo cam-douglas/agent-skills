@@ -53,6 +53,18 @@ class BootstrapTest(unittest.TestCase):
             self.assertIn(".agents/skills/migrating-supabase-schema", excluded, "machine-specific links stay out of commits")
             self.assertIn(".claude/skills", excluded)
 
+    def test_a_stack_skill_already_global_is_not_linked_again(self):
+        with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as home:
+            repo = Path(tmp)
+            subprocess.run(["git", "init", "-q", str(repo)], env=ENV, check=True)
+            (repo / "package.json").write_text('{"dependencies": {"@supabase/supabase-js": "^2"}}\n')
+            (Path(home) / ".agents" / "skills" / "migrating-supabase-schema").mkdir(parents=True)
+            result = subprocess.run(["sh", str(BOOTSTRAP), "--apply"], cwd=repo, env={**ENV, "HOME": home},
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertFalse((repo / ".agents" / "skills" / "migrating-supabase-schema").exists())
+            self.assertFalse((repo / ".claude" / "skills").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

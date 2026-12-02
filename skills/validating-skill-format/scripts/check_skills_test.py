@@ -40,6 +40,13 @@ class CheckSkillsTest(unittest.TestCase):
         result = cs.check_skill(make_skill(self.root, "formatting-migrations"))
         self.assertEqual((result["errors"], result["warnings"]), ([], []))
 
+    def test_list_values_parse(self):
+        skill = make_skill(self.root, "scoped-skill")
+        md = skill / "SKILL.md"
+        md.write_text(md.read_text().replace("\n---\n", '\npaths:\n  - "**/docs/**"\n  - src/*.py\n---\n', 1))
+        self.assertEqual(cs.check_skill(skill)["errors"], [])
+        self.assertEqual(cs.parse_frontmatter(md.read_text())[0]["paths"], ["**/docs/**", "src/*.py"])
+
     def test_spec_errors(self):
         self.assertTrue(any("name" in e for e in cs.check_skill(make_skill(self.root, "Bad--Name"))["errors"]))
         colon = make_skill(self.root, "colon-skill", desc=GOOD.replace("which is", "use:") + " Use: this")

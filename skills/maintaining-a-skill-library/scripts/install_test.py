@@ -65,6 +65,23 @@ class InstallTest(unittest.TestCase):
             self.assertNotIn("policy.mjs", json.dumps(hooks))
             self.assertTrue((home / ".agents" / "memory" / "MEMORY.md").is_file(), "memory is the user's data and stays")
 
+    def test_global_skills_list_makes_a_stack_skill_global(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            (home / ".claude").mkdir()
+            (home / ".agents").mkdir()
+            listed = home / ".agents" / "global-skills.txt"
+            listed.write_text("# wanted in every project\nauditing-technical-seo  # search\n")
+            self.assertEqual(run(home, "--apply").returncode, 0)
+            for client in (".agents", ".claude"):
+                self.assertTrue((home / client / "skills" / "auditing-technical-seo" / "SKILL.md").is_file(), client)
+            self.assertFalse((home / ".agents" / "skills" / "deploying-to-vercel").exists(), "unlisted stack skills stay out")
+            self.assertIn("nothing to change", run(home, "--apply").stdout)
+            listed.write_text("")
+            self.assertEqual(run(home, "--apply").returncode, 0)
+            self.assertFalse((home / ".agents" / "skills" / "auditing-technical-seo").exists(), "unlisted again, so unlinked")
+            self.assertFalse((home / ".claude" / "skills" / "auditing-technical-seo").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

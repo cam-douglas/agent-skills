@@ -69,7 +69,9 @@ def parse_frontmatter(text):
             if lines[i].strip():
                 block.append(lines[i].strip())
             i += 1
-        if value == "":  # nested map, e.g. metadata
+        if value == "" and block and all(b.startswith("- ") for b in block):  # a list, e.g. paths
+            fields[key] = [unquote(b[2:].strip()) for b in block]
+        elif value == "":  # nested map, e.g. metadata
             pairs = [b.partition(":") for b in block]
             if any(not sep for _, sep, _ in pairs):
                 problems.append(f"'{key}': indented lines must be 'key: value'")

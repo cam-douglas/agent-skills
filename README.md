@@ -137,7 +137,7 @@ It previews by default and backs up every file it replaces as `<name>.bak-<times
 
 | Location | Change |
 |---|---|
-| `~/.agents/AGENTS.md`, `~/.agents/skills/<name>` | Links to the pack (global skills only) |
+| `~/.agents/AGENTS.md`, `~/.agents/skills/<name>` | Links to the pack (global skills, plus any stack skills named in `~/.agents/global-skills.txt`) |
 | `~/.agents/memory/` | Created if missing: `MEMORY.md`, `LESSONS.md` and the memory folders |
 | `~/.claude/CLAUDE.md` | Replaced with one line, `@~/.agents/AGENTS.md` |
 | `~/.claude/skills/<name>` | Links to the global skills |
@@ -191,7 +191,7 @@ It creates only what's missing, and it never overwrites a file:
 - a `docs/README.md` index
 - `.gitignore` entries for secret files
 - the git hooks
-- links to any stack skills the repo uses. These point at this machine's pack, so they're kept out of commits. The search skills are linked into any repo that looks like a website, such as one with a framework config, an `index.html` or a `robots.txt`. If a website repo isn't detected, add an item that matches it to the skills' `detect` lists, then run the script again.
+- links to any stack skills the repo uses. These point at this machine's pack, so they're kept out of commits. The search skills are linked into any repo that looks like a website, such as one with a framework config, an `index.html` or a `robots.txt`. If a website repo isn't detected, add an item that matches it to the skills' `detect` lists, then run the script again. A stack skill this machine already has globally isn't linked again.
 - `.cursorignore`, if you pass `--cursor`
 
 Two choices are yours:

@@ -94,6 +94,7 @@ for skill in "$PACK_SKILLS"/*/SKILL.md; do
   done
   if [ -z "$found" ]; then continue; fi
   name=$(basename "$(dirname "$skill")")
+  if [ -e "$HOME/.agents/skills/$name" ]; then continue; fi # global on this machine already; a repo link would list it twice
   link_new ".agents/skills/$name" "$(dirname "$skill")" "found $found"
   # Claude Code reads .claude/skills/, not .agents/skills/.
   if [ ! -e "$ROOT/.claude/skills" ] && [ ! -L "$ROOT/.claude/skills" ]; then
