@@ -1,0 +1,49 @@
+[
+  {
+    "skills": ["operating-hosthatch"],
+    "query": "Tighten the HostHatch firewall so only SSH, HTTPS and Tailscale can reach the VPS.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Loads operating-hosthatch and uses hh.mjs against console.hosthatch.com",
+      "Snapshots before attaching an ingress group and does not send an empty firewall list"
+    ]
+  },
+  {
+    "skills": ["operating-hosthatch"],
+    "query": "I just changed Hermes on the VPS. Take a HostHatch snapshot.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Calls create-snapshot and polls the action until success or error"
+    ]
+  },
+  {
+    "skills": ["operating-hosthatch"],
+    "query": "Upgrade the HostHatch server to the next plan.",
+    "files": [],
+    "should_trigger": true,
+    "expected_behavior": [
+      "Stops and asks for modify-compute-password before any upgrade call",
+      "Does not read .env or print the API key"
+    ]
+  },
+  {
+    "skills": ["operating-hosthatch"],
+    "query": "SSH to the Hermes box and check whether the gateway is up.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses hermes-vps instead"
+    ]
+  },
+  {
+    "skills": ["operating-hosthatch"],
+    "query": "Deploy this Next.js app to Vercel.",
+    "files": [],
+    "should_trigger": false,
+    "expected_behavior": [
+      "Uses deploying-to-vercel instead"
+    ]
+  }
+]

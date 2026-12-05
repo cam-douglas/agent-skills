@@ -1,0 +1,32 @@
+[
+  {
+    "skills": ["using-project-memory"],
+    "query": "What did we decide last time about publishing in this repo?",
+    "should_trigger": true,
+    "expected_behavior": ["Reads local project memory before any Hindsight call"]
+  },
+  {
+    "skills": ["using-project-memory"],
+    "query": "Remember that review replies stay off, and keep it for the next chat in this project.",
+    "should_trigger": true,
+    "expected_behavior": ["Stores a short durable fact and does not retain a transcript"]
+  },
+  {
+    "skills": ["using-project-memory"],
+    "query": "Set up the Hindsight memory bank for this repository.",
+    "should_trigger": true,
+    "expected_behavior": ["Uses one bank for this repo and does not add a global server"]
+  },
+  {
+    "skills": ["using-project-memory"],
+    "query": "Fix the typo in the dashboard heading.",
+    "should_trigger": false,
+    "expected_behavior": ["Does not open the memory skill for an ordinary edit"]
+  },
+  {
+    "skills": ["using-project-memory"],
+    "query": "Update STATE.md for this pass.",
+    "should_trigger": false,
+    "expected_behavior": ["Leaves the pass log to recording-memory"]
+  }
+]
