@@ -10,4 +10,4 @@ These are the project documents written by people and agents. Each folder is cre
 | `workstreams/` | Role-pipeline manifests, role evidence and owner handoffs | `running-role-pipeline` |
 | `handover/` | Short operational handovers | Any skill, when it needs one |
 
-The agents' working state and memory live in `.agents/STATE.md` and `.agents/memory/`, not in this folder.
+The agents' working state and memory live in `.cursor/`, not in this folder. Handover notes for a new chat live in `.cursor/handover/`.

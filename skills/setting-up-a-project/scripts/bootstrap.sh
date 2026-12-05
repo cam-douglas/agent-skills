@@ -42,14 +42,23 @@ fi
 # Project docs: an index now; each folder is created when something is first written to it.
 copy_new docs/README.md "$HERE/assets/docs-readme.md"
 
-# Working state and memory, from recording-memory's templates.
-if [ ! -e "$ROOT/.agents/STATE.md" ] || [ ! -e "$ROOT/.agents/memory/MEMORY.md" ]; then
-  if [ "$APPLY" = 1 ]; then
-    (cd "$ROOT" && sh "$SKILLS/recording-memory/scripts/init-memory.sh") | sed 's#^created .*/\.agents/#created   .agents/#'
-  else
-    say ".agents/STATE.md and .agents/memory/ (MEMORY.md, memories/, blockers/, blockers-fixed/, runbooks/)"
+# Working state and memory. This skill creates them. recording-memory only updates them.
+for pair in \
+  .cursor/STATE.md:cursor-STATE.md \
+  .cursor/MEMORY.md:cursor-MEMORY.md \
+  .cursor/BLOCKERS.md:cursor-BLOCKERS.md \
+  .cursor/DECISIONS.md:cursor-DECISIONS.md \
+  .cursor/LESSONS.md:cursor-LESSONS.md \
+  .cursor/PROJECT.md:cursor-PROJECT.md
+do
+  copy_new "${pair%%:*}" "$HERE/assets/${pair#*:}"
+done
+for dir in .cursor/memories .cursor/task .cursor/handover .cursor/handover/used; do
+  if [ ! -d "$ROOT/$dir" ]; then
+    say "$dir/"
+    if [ "$APPLY" = 1 ]; then mkdir -p "$ROOT/$dir"; fi
   fi
-fi
+done
 
 # Keep secret files out of git.
 missing=""

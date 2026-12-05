@@ -29,8 +29,10 @@ class BootstrapTest(unittest.TestCase):
             self.assertEqual(applied.returncode, 0, applied.stderr)
             self.assertEqual((repo / "AGENTS.md").read_text(), "# Mine\n")
             self.assertEqual((repo / "CLAUDE.md").read_text(), "@AGENTS.md\n")
-            for path in ["docs/README.md", ".agents/STATE.md", ".agents/memory/MEMORY.md",
-                         ".agents/memory/blockers", ".cursorignore", ".git/hooks/pre-commit"]:
+            for path in ["docs/README.md", ".cursor/STATE.md", ".cursor/MEMORY.md",
+                         ".cursor/BLOCKERS.md", ".cursor/DECISIONS.md", ".cursor/LESSONS.md",
+                         ".cursor/PROJECT.md", ".cursor/memories", ".cursor/task",
+                         ".cursor/handover", ".cursorignore", ".git/hooks/pre-commit"]:
                 self.assertTrue((repo / path).exists(), path)
             self.assertIn("!.env.example", (repo / ".gitignore").read_text())
 
@@ -39,12 +41,15 @@ class BootstrapTest(unittest.TestCase):
             self.assertNotIn("created", again.stdout, "a second run adds nothing")
 
     def test_stack_skills_are_linked_only_where_detected(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as home:
             repo = Path(tmp)
             subprocess.run(["git", "init", "-q", str(repo)], env=ENV, check=True)
             (repo / "package.json").write_text('{"dependencies": {"@supabase/supabase-js": "^2"}}\n')
-            self.assertIn("migrating-supabase-schema", run(repo).stdout)
-            self.assertEqual(run(repo, "--apply").returncode, 0)
+            env = {**ENV, "HOME": home}
+            dry = subprocess.run(["sh", str(BOOTSTRAP)], cwd=repo, env=env, capture_output=True, text=True)
+            self.assertIn("migrating-supabase-schema", dry.stdout)
+            applied = subprocess.run(["sh", str(BOOTSTRAP), "--apply"], cwd=repo, env=env, capture_output=True, text=True)
+            self.assertEqual(applied.returncode, 0, applied.stderr)
             link = repo / ".agents" / "skills" / "migrating-supabase-schema"
             self.assertTrue(link.is_symlink() and (link / "SKILL.md").is_file())
             self.assertTrue((repo / ".claude" / "skills" / "migrating-supabase-schema" / "SKILL.md").is_file())

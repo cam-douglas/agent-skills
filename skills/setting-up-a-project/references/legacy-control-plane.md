@@ -19,8 +19,8 @@ Keep only content that's specific to the repo. `scripts/find-local-changes.py <c
 | `INSTRUCTIONS.md`, `SKILLS.md`, routing rules | The client's skill list plus the AGENTS.md index. Delete them |
 | `USER.md` | Lines specific to this repo go in the project's AGENTS.md. Personal preferences that last go under *Directives and preferences* in the machine memory (`recording-memory`) |
 | `TOOLS.md` | Commands and tool choices specific to this repo go in the project's AGENTS.md. Tools installed on this machine go under *Tools on this machine* in the machine memory. Procedures become skills or runbooks |
-| `STATE.md` | `<repo>/.agents/STATE.md`, rewritten in the `recording-memory` format |
-| `memory/MEMORY.md` and `memories/`, `blockers/`, `blockers-fixed/`, `runbooks/` | The same folders in `<repo>/.agents/memory/` |
+| `STATE.md` | `<repo>/.cursor/STATE.md` |
+| `memory/MEMORY.md` and `memories/`, `blockers/`, `blockers-fixed/`, `runbooks/` | `<repo>/.cursor/MEMORY.md`, `BLOCKERS.md`, `DECISIONS.md`, `LESSONS.md` and `memories/`. Do not create a second memory tree. |
 | `PROJECT.md` (a project overlay) | The project's AGENTS.md |
 | `rules/*.mdc` | Always-on rules become one-line AGENTS.md rules or hooks. Agent-requested rules become skills. Glob-scoped rules become nested AGENTS.md files. The legacy table in `auditing-context-files` covers each case |
 | `instructions/` for planning, strategy, subagents, roles and launch | `planning-phased-work`, `shaping-product-strategy`, `delegating-to-subagents`, `running-role-pipeline`, `launch-pipeline` |

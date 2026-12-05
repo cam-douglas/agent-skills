@@ -225,13 +225,6 @@ def main(argv):
                 run.replace_with_link(dst, src)
             else:
                 run.link(dst, src)
-        missing = [name for name in ("MEMORY.md", "LESSONS.md") if not (AGENTS / "memory" / name).exists()]
-        if missing:
-            run.say("create", f"{AGENTS / 'memory'}: {', '.join(missing)} (machine memory)")
-            run.changes += 1
-            if apply:
-                script = PACK / "skills" / "recording-memory" / "scripts" / "init-memory.sh"
-                subprocess.run(["sh", str(script), "--machine"], check=True, stdout=subprocess.DEVNULL)
         pack_git_hooks(run)
 
     if (HOME / ".claude").is_dir():

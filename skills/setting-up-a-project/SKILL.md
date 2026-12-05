@@ -1,6 +1,6 @@
 ---
 name: setting-up-a-project
-description: Bootstraps a repository for agents with one script, creating the project AGENTS.md and pointer file, .agents state and memory, a docs index, secret ignores and git safety hooks, or migrates a repo that carries a copy of an older agent control plane. Only when the user asks to set up, onboard or migrate a repo for agents. Not for editing one AGENTS.md, which is writing-agents-md.
+description: Bootstraps a repo for agents, creating AGENTS.md, the .cursor state files, a docs index, secret ignores and git hooks, or migrates an older control plane. Only when the user asks to set up or migrate a repo. Not for one AGENTS.md edit (writing-agents-md) or later state updates (recording-memory).
 disable-model-invocation: true
 ---
 
@@ -17,7 +17,7 @@ Where the repo already has an equivalent, such as a `documentation/` folder, an 
 | `AGENTS.md` | [assets/project-agents.md](assets/project-agents.md). Fill it in afterwards |
 | `CLAUDE.md` | One line: `@AGENTS.md` |
 | `docs/README.md` | [assets/docs-readme.md](assets/docs-readme.md), an index of the doc folders. Each folder is created when it's first written to |
-| `.agents/STATE.md`, `.agents/memory/` | `recording-memory`'s templates and `init-memory.sh` |
+| `.cursor/STATE.md`, `.cursor/MEMORY.md`, `.cursor/BLOCKERS.md`, `.cursor/DECISIONS.md`, `.cursor/LESSONS.md`, `.cursor/PROJECT.md`, `.cursor/memories/`, `.cursor/task/`, `.cursor/handover/` | `assets/cursor-STATE.md`, `assets/cursor-MEMORY.md`, `assets/cursor-BLOCKERS.md`, `assets/cursor-DECISIONS.md`, `assets/cursor-LESSONS.md`, `assets/cursor-PROJECT.md`. This is the only skill that creates them. `recording-memory` updates them later and does not create them. |
 | `.gitignore` entries | Secret files: `.env*` (except `.env.example`), keys, credential JSON |
 | `.cursorignore`, only with `--cursor` | [assets/cursorignore](assets/cursorignore) |
 | The git hooks | `enforcing-rules-in-code`'s `install-git-hooks.sh` |
@@ -33,7 +33,7 @@ Where the repo already has an equivalent, such as a `documentation/` folder, an 
 2. **Migrate any old control plane first,** using the section below.
 3. **Preview the scaffold** with `sh scripts/bootstrap.sh` from the repo root. Nothing is changed.
 4. **Settle the choices with the user:**
-   - **Commit `.agents/`?** Usually yes for a solo repo, so work continues across machines. Usually no for a shared repo; then add `.agents/` to `.gitignore`.
+   - **Commit `.cursor/` state files?** Usually yes for a solo repo, so work continues across machines. Usually no for a shared repo; then add the state files to `.gitignore`.
    - **Cursor:** pass `--cursor` if they use it. If they also want Cursor's network sandbox, start `.cursor/sandbox.json` from [assets/cursor-sandbox.json](assets/cursor-sandbox.json) and trim the allowlist to the hosts this repo needs.
    - **Gemini CLI:** point its `context.fileName` setting at AGENTS.md (`validating-skill-format` lists each client's files).
    - **Project hook settings:** if the repo needs any, such as extra protected branches, put them in `.agents/policy.json`. Agents can't write that file, so include its contents in the proposal and let the user create it.

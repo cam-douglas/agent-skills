@@ -11,7 +11,7 @@ Local files are the default. Hindsight is the cloud copy for facts that must sur
 
 1. A working snapshot, a pass log, or a durable note in this repo: `recording-memory`. Do not send that write to Hindsight.
 2. A fact that a later chat in this same repo should be able to recall without opening the local files: one Hindsight retain, after the local write.
-3. A question about what was decided here before: one Hindsight recall. If the local `STATE.md` already answers it, stop there.
+3. A question about what was decided here before: one Hindsight recall. If `<repo>/.cursor/STATE.md` already answers it, stop there.
 4. A reasoned answer over several memories: one reflect. Do this rarely.
 
 ## Banks
@@ -30,8 +30,20 @@ Bank ids are unique across both kinds of bank, so the knowledge bank cannot reus
 - Leave mental-model auto-refresh off. A mental model is a cached answer for a question this repo asks often. Create one only after the same recall has happened repeatedly.
 - Do not create banks from a tool call, and do not call retain just to test the key. Create the knowledge bank from the Cloud dashboard when the user asks to file documents.
 
-## Where the manual lives
+## One page of the manual
 
-Open `~/.agents/memory/references/index.md` and then one group file. Fetch one address from that file. Do not fetch a second page unless that page points at a step you are doing.
+Hindsight here is Cloud only. Do not start a local daemon unless the owner asks.
 
-The installed `hindsight-docs` skill is the long manual. Open one file inside it. Do not glob the folder and do not read `openapi.json`.
+The manual is the `hindsight-docs` skill. Open exactly one file from this map. Do not open the old `~/.agents/memory/references` index. Do not glob the manual. Do not read `openapi.json`. Do not open a second page unless the owner asks for a different step.
+
+| You are doing | Open this one file |
+|---|---|
+| Deciding how to write a memory | `references/best-practices.md` |
+| Storing a fact | `references/developer/api/retain.md` |
+| Asking what was stored | `references/developer/api/recall.md` |
+| Reasoning over several memories | `references/developer/api/reflect.md` |
+| Creating or naming a bank | `references/developer/api/memory-banks.md` |
+| Checking what a call costs | `references/cloud-enterprise/hindsight-cloud.md` |
+| Reading an environment name | `references/developer/configuration.md` |
+| Installing the agent skill itself | `references/sdks/integrations/skills.md` |
+| Local daemon, only if the owner asked | `references/sdks/embed.md` |

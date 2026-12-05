@@ -20,4 +20,4 @@
 ## Skills, docs and state
 - Skills used only in this repo are in `.agents/skills/`.
 - <Optional: an index of large local docs, as `|docs/<area>:{a.md,b.md}|`. Prefer these files over remembered knowledge.>
-- Work state is in `.agents/STATE.md`, and memory is in `.agents/memory/` (`recording-memory`).
+- Work state is in `.cursor/STATE.md`. Memory, blockers, decisions, lessons and the project note are the matching files in `.cursor/`. Pass logs are in `.cursor/memories/` and open tasks are in `.cursor/task/`. `recording-memory` updates them. `setting-up-a-project` is what creates them.
